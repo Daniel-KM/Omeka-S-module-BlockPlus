@@ -18,6 +18,7 @@ $escapeAttr = $plugins->get('escapeHtmlAttr');
 $html = $block->dataValue('html', '');
 
 $this->headLink()
+    ->appendStylesheet($assetUrl('css/common-dialog.css', 'Common'))
     ->appendStylesheet($assetUrl('css/block-plus.css', 'BlockPlus'));
 $this->headScript()
     ->appendFile($assetUrl('js/block-plus.js', 'BlockPlus'), 'text/javascript', ['defer' => 'defer']);
