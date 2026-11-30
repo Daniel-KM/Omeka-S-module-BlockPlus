@@ -30,7 +30,6 @@ use Common\TraitModule;
 use Doctrine\Common\Collections\Criteria;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
-use Laminas\Session\Container;
 use Omeka\Entity\Site;
 use Omeka\Module\AbstractModule;
 
@@ -162,25 +161,32 @@ class Module extends AbstractModule
     }
 
     /**
-     * Copy in:
-     * @see \BlockPlus\Module::handleViewBrowse()
-     * @see \EasyAdmin\Module::handleViewBrowse()
+     * Keep the last browse page and query in the browser, for the navigation
+     * previous/next of the module EasyAdmin, so no session is created for the
+     * visitors.
+     *
+     * The context is shared with the modules AdvancedSearch, EasyAdmin and
+     * Menu: see asset/js/browse-context.js, duplicated in each module.
+     * @see \EasyAdmin\Module::handleViewBrowse() for the admin side.
      */
     public function handleViewBrowse(Event $event): void
     {
-        $session = new Container('EasyAdmin');
-        if (!isset($session->lastBrowsePage)) {
-            $session->lastBrowsePage = [];
-            $session->lastQuery = [];
+        $view = $event->getTarget();
+        $site = $view->currentSite();
+        if (!$site) {
+            return;
         }
-        $params = $event->getTarget()->params();
-        // $ui = $params->fromRoute('__SITE__') ? 'public' : 'admin';
-        $ui = 'public';
-        // Why not use $this->getServiceLocator()->get('Request')->getServer()->get('REQUEST_URI')?
-        $session->lastBrowsePage[$ui]['items'] = $_SERVER['REQUEST_URI'];
-        // Store the processed query too for quicker process later and because
-        // the controller may modify it (default sort order).
-        $session->lastQuery[$ui]['items'] = $params->fromQuery();
+        $context = [
+            'site' => $site->slug(),
+            'resource' => 'items',
+            'url' => $_SERVER['REQUEST_URI'] ?? '',
+            'query' => $view->params()->fromQuery(),
+        ];
+        $view->headScript()
+            ->appendFile($view->assetUrl('js/browse-context.js', 'BlockPlus'))
+            ->appendScript('window.OmekaBrowseContext && window.OmekaBrowseContext.write('
+                . json_encode($context, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)
+                . ');');
     }
 
     public function handleSitePageCreatePre(Event $event): void
