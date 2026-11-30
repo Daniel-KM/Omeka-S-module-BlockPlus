@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 00:00+0000\n"
-"PO-Revision-Date: 2026-11-09 00:00+0000\n"
+"POT-Creation-Date: 2026-11-30 00:00+0000\n"
+"PO-Revision-Date: 2026-11-30 00:00+0000\n"
 "Last-Translator: Daniel Berthereau <Daniel.fr@Berthereau.net>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -20,7 +20,7 @@ msgstr ""
 msgid "This module requires module %1$s version %2$s or greater."
 msgstr "Ce module requiert le module %1$s version %2$s ou supérieur."
 
-#: data/scripts/upgrade.php:37 Module.php:57
+#: data/scripts/upgrade.php:37 Module.php:56
 #, php-format
 msgid "The module %1$s should be upgraded to version %2$s or later."
 msgstr "Le module %1$s doit être mis à niveau à la version %2$s ou ultérieure."
@@ -29,15 +29,15 @@ msgstr "Le module %1$s doit être mis à niveau à la version %2$s ou ultérieur
 msgid "Missing requirement. Unable to upgrade."
 msgstr "Pré-requis absent. Impossible de mettre à jour."
 
-#: Module.php:476
+#: Module.php:482
 msgid "Create page model"
 msgstr "Créer un modèle de page"
 
-#: Module.php:483
+#: Module.php:489
 msgid "Save as page model or blocks groups"
 msgstr "Sauvegarde comme modèle de page ou groupe de blocs"
 
-#: Module.php:486
+#: Module.php:492
 msgid ""
 "If a label is set, the model will be stored when the current page will be "
 "saved."
@@ -45,7 +45,7 @@ msgstr ""
 "Si un libellé est indiqué, le modèle sera enregistré en même temps que la "
 "page."
 
-#: src/Site/BlockLayout/Block.php:47
+#: src/Site/BlockLayout/Block.php:49
 msgid ""
 "A simple block allows to display data via one of the templates set in the "
 "block layout settings."
@@ -192,7 +192,7 @@ msgstr "Plus d’infos"
 msgid "[No date]"
 msgstr "[Pas de date]"
 
-#: view/common/block-template/html-dialog.phtml:26
+#: view/common/block-template/html-dialog.phtml:27
 msgid "Dialog content"
 msgstr "Contenu du dialogue"
 
@@ -311,7 +311,7 @@ msgstr "Pas de ressource liée."
 msgid "No similar resources."
 msgstr "Pas de ressource similaires."
 
-#: view/common/social-messages.phtml:21
+#: view/common/social-messages.phtml:22
 msgid "No message."
 msgstr "Pas de message."
 
@@ -974,7 +974,7 @@ msgid ""
 "Breadcrumbs were moved to module Menu. Please install module Menu version "
 "3.4.12 or later before upgrading Block Plus. Used in: {usage}"
 msgstr ""
-"Le fil d'Ariane a été déplacé vers le module Menu. Veuillez installer le "
+"Le fil d’Ariane a été déplacé vers le module Menu. Veuillez installer le "
 "module Menu version 3.4.12 ou ultérieure avant de mettre à jour Block Plus. "
 "Utilisé dans : {usage}"
 
@@ -983,7 +983,7 @@ msgid ""
 "Breadcrumbs (view helper, block layout, and resource page block layout) was "
 "moved to module {link}Menu{link_end}."
 msgstr ""
-"Le fil d'Ariane (assistant de vue, gabarit de bloc et gabarit de bloc de "
+"Le fil d’Ariane (assistant de vue, gabarit de bloc et gabarit de bloc de "
 "ressource) a été déplacé dans le module {link}Menu{link_end}."
 
 #: data/scripts/upgrade.php:2766
@@ -992,7 +992,7 @@ msgid ""
 "Please install it before upgrading Block Plus. Used in sites: {site_slugs}."
 msgstr ""
 "Le bloc de ressources « Téléchargement du média principal » a été déplacé "
-"vers le module Zip Download. Veuillez l'installer avant de mettre à jour "
+"vers le module Zip Download. Veuillez l’installer avant de mettre à jour "
 "Block Plus. Utilisé sur les sites : {site_slugs}."
 
 #: data/scripts/upgrade.php:2773
@@ -1021,7 +1021,7 @@ msgid ""
 msgstr ""
 "La bibliothèque D3.js est passée de la version 3 à la version 7.9. Si vous "
 "souhaitez utiliser le bloc D3 Graphe et que le thème est personnalisé, "
-"assurez-vous d'utiliser l'api D3 v7."
+"assurez-vous d’utiliser l’api D3 v7."
 
 #: data/scripts/upgrade.php:2838
 msgid ""
@@ -1034,47 +1034,69 @@ msgstr ""
 "des sites miroirs peut être définie dans les {link}paramètres "
 "généraux{link_end}."
 
-#: Module.php:215
+#: data/scripts/upgrade.php:2869
+msgid ""
+"The blocks Bluesky, Mastodon and Twitter are merged into the block \"Social "
+"networks\", that can display the messages of multiple accounts on multiple "
+"networks, sorted by date. {count} blocks were converted."
+msgstr ""
+"Les blocs Bluesky, Mastodon et Twitter sont fusionnés dans le bloc « Réseaux "
+"sociaux », qui peut afficher les messages de plusieurs comptes sur plusieurs "
+"réseaux, triés par date. {count} blocs ont été convertis."
+
+#: data/scripts/upgrade.php:2889
+msgid ""
+"These themes have templates for the blocks Bluesky, Mastodon or Twitter, "
+"that should be renamed for the block \"social\" (file \"view/common/block-"
+"layout/social.phtml\" and keys \"block_templates.social\" in theme.ini): "
+"{themes}."
+msgstr ""
+"Ces thèmes ont des gabarits pour les blocs Bluesky, Mastodon ou Twitter, "
+"qu’il faut renommer pour le bloc « social » (fichier « view/common/block-"
+"layout/social.phtml » et clés « block_templates.social » dans theme.ini) : "
+"{themes}."
+
+#: Module.php:221
 msgid "The page model \"{page_model}\" does not exist."
 msgstr "Le modèle de page « {page_model} » n’existe pas."
 
-#: Module.php:433
+#: Module.php:439
 msgid "Blocks only"
 msgstr "Blocs seuls"
 
-#: Module.php:434
+#: Module.php:440
 msgid "Full page"
 msgstr "Page complète"
 
-#: Module.php:450
+#: Module.php:456
 msgid "Main settings"
 msgstr "Paramètres généraux"
 
-#: Module.php:454
+#: Module.php:460
 msgid "Site settings"
 msgstr "Paramètres du site"
 
-#: Module.php:459
+#: Module.php:465
 msgid "Theme settings"
 msgstr "Paramètres du site"
 
-#: Module.php:460
+#: Module.php:466
 msgid "Theme settings (unsupported)"
 msgstr "Paramètres du thème (non pris en charge)"
 
-#: Module.php:551
+#: Module.php:557
 msgid "\"{name}\" is already used as page model and was renamed \"{name_2}\"."
 msgstr ""
 "« {name} » est déjà utilisé comme modèle de page et a été renommé "
 "« {name_2} »."
 
-#: Module.php:622
+#: Module.php:628
 msgid "The page models can’t contain a value with a double quote (\")"
 msgstr ""
 "Les modèles de page ne peuvent pas contenir une valeur avec des guillemets "
 "droits (\")."
 
-#: Module.php:634
+#: Module.php:640
 msgid ""
 "The blocks group cannot be stored in the theme settings: the theme does not "
 "support it. See {link}readme{link_end}."
@@ -1082,76 +1104,76 @@ msgstr ""
 "Les groupes de blocs ne peuvent pas être enregistrés dans les paramètres du "
 "thème : le thème ne les gère pas. Voir {link}lisez-moi{link_end}."
 
-#: Module.php:667
+#: Module.php:673
 msgid "The page model \"{label}\" ({name}) was saved in theme settings."
 msgstr ""
 "Le modèle de page « {label} » ({name}) a été enregistré dans les paramètres "
 "du thème."
 
-#: Module.php:668
+#: Module.php:674
 msgid "The blocks group \"{label}\" ({name}) was saved in theme settings."
 msgstr ""
 "Le groupe de blocs « {label} » ({name}) a été enregistré dans les paramètres "
 "du thème."
 
-#: Module.php:672
+#: Module.php:678
 msgid "The page model \"{label}\" ({name}) was saved in site settings."
 msgstr ""
 "Le modèle de page « {label} » ({name}) a été enregistré dans les paramètres "
 "du site."
 
-#: Module.php:673
+#: Module.php:679
 msgid "The blocks group \"{label}\" ({name}) was saved in site settings."
 msgstr ""
 "Le groupe de blocs « {label} » ({name}) a été enregistré dans les paramètres "
 "du site."
 
-#: Module.php:677
+#: Module.php:683
 msgid "The page model \"{label}\" ({name}) was saved in main settings."
 msgstr ""
 "Le modèle de page « {label} » ({name}) a été enregistré dans les paramètres "
 "généraux."
 
-#: Module.php:678
+#: Module.php:684
 msgid "The blocks group \"{label}\" ({name}) was saved in main settings."
 msgstr ""
 "Le groupe de blocs « {label} » ({name}) a été enregistré dans les paramètres "
 "généraux."
 
-#: Module.php:706
+#: Module.php:712
 msgid "Page models and blocks groups"
 msgstr "Modèles de page et groupes de blocs"
 
-#: Module.php:732 Module.php:740 config/module.config.php:256
+#: Module.php:738 Module.php:746 config/module.config.php:252
 msgid "Page metadata"
 msgstr "Métadonnées de la page"
 
-#: Module.php:754 src/Form/PageMetadataFieldset.php:18
+#: Module.php:760 src/Form/PageMetadataFieldset.php:18
 msgid "Credits"
 msgstr "Crédits"
 
-#: Module.php:765 src/Form/PageMetadataFieldset.php:50
+#: Module.php:771 src/Form/PageMetadataFieldset.php:50
 msgid "Tags"
 msgstr "Mots-clés"
 
-#: Module.php:766 src/Form/PageMetadataFieldset.php:51
+#: Module.php:772 src/Form/PageMetadataFieldset.php:51
 msgid "Comma-separated list of keywords"
 msgstr "Liste de mots-clés séparés par des virgules"
 
-#: Module.php:780 src/Form/PageMetadataFieldset.php:40
+#: Module.php:786 src/Form/PageMetadataFieldset.php:40
 msgid "Featured"
 msgstr "En vedette"
 
-#: Module.php:791
+#: Module.php:797
 msgid "Is new"
 msgstr "Est nouveau"
 
-#: Module.php:815 src/Form/D3GraphFieldset.php:17
+#: Module.php:821 src/Form/D3GraphFieldset.php:17
 #: src/Form/PageMetadataFieldset.php:62 src/Form/BlockFieldset.php:18
 msgid "Params"
 msgstr "Paramètres"
 
-#: Module.php:816
+#: Module.php:822
 msgid ""
 "The params can be fetched as raw text, key/value pairs, or json depending on "
 "theme."
@@ -1552,16 +1574,6 @@ msgstr ""
 "Indiquer 0 pour afficher l’arborescence fermée, un grand nombre pour "
 "afficher tous les niveaux."
 
-#: src/Form/TwitterFieldset.php:9
-msgid "The messages are fetched from a mirror site set in the main settings."
-msgstr ""
-"Les messages sont récupérés depuis un site miroir défini dans les paramètres "
-"généraux."
-
-#: src/Form/TwitterFieldset.php:15
-msgid "Display retweets"
-msgstr "Afficher les retweets"
-
 #: src/Form/ExternalContentFieldset.php:17
 msgid "Url (oEmbed or iframe)"
 msgstr "Url (oEmbed ou iframe)"
@@ -1634,23 +1646,40 @@ msgstr ""
 msgid "Cover image"
 msgstr "Vignette de la page"
 
-#: src/Form/AbstractSocialFieldset.php:28
-msgid "Display reposts"
-msgstr "Afficher les partages"
+#: src/Form/SocialFieldset.php:21
+msgid "Accounts"
+msgstr "Comptes"
 
-#: src/Form/AbstractSocialFieldset.php:37
-msgid "Account"
-msgstr "Compte"
+#: src/Form/SocialFieldset.php:22
+msgid ""
+"One account by line. The network is detected from the format: "
+"\"@name@server\" or the url of the account for the Fediverse (Mastodon, "
+"etc.), a handle like \"name.bsky.social\" or the url for Bluesky, a simple "
+"name for Twitter, fetched from a mirror site set in the main settings. The "
+"network can be set as prefix: \"bluesky:\", \"fediverse:\" or \"x:\". The "
+"messages of all accounts are sorted by date."
+msgstr ""
+"Un compte par ligne. Le réseau est détecté selon le format : "
+"« @nom@serveur » ou l’url du compte pour le Fediverse (Mastodon, etc.), un "
+"identifiant comme « nom.bsky.social » ou l’url pour Bluesky, un nom simple "
+"pour Twitter, récupéré depuis un site miroir défini dans les réglages "
+"généraux. Le réseau peut être indiqué en préfixe : « bluesky: », "
+"« fediverse: » ou « x: ». Les messages de tous les comptes sont triés par "
+"date."
 
-#: src/Form/AbstractSocialFieldset.php:50
+#: src/Form/SocialFieldset.php:39
 msgid "Number of messages"
 msgstr "Nombre de messages"
 
-#: src/Form/AbstractSocialFieldset.php:71
+#: src/Form/SocialFieldset.php:50
+msgid "Display reposts"
+msgstr "Afficher les partages"
+
+#: src/Form/SocialFieldset.php:60
 msgid "Display replies"
 msgstr "Afficher les réponses"
 
-#: src/Form/AbstractSocialFieldset.php:81
+#: src/Form/SocialFieldset.php:70
 msgid ""
 "Privacy: the images of the messages are loaded by the browsers of the "
 "visitors from the servers of the network, that receive their ip address. So "
@@ -1660,11 +1689,6 @@ msgstr ""
 "Confidentialité : les images des messages sont chargées par les navigateurs "
 "des visiteurs depuis les serveurs du réseau, qui reçoivent leur adresse ip. "
 "Ce bloc n’est donc pas conforme au RGPD sans le consentement des visiteurs."
-
-#: src/Form/BlueskyFieldset.php:9
-msgid ""
-"The handle of the account, for example \"name.bsky.social\", or its url."
-msgstr "L’identifiant du compte, par exemple « nom.bsky.social », ou son url."
 
 #: src/Form/MirrorPageFieldset.php:17
 msgid ""
@@ -1706,17 +1730,7 @@ msgid ""
 msgstr ""
 "Liste de listes avec deux valeurs, la clé et la valeur (séparées par =)"
 
-#: src/Form/MastodonFieldset.php:9
-msgid ""
-"The account with its server, for example \"@name@mastodon.social\", or its "
-"url. Other servers of the Fediverse that implement the api of Mastodon can "
-"be used."
-msgstr ""
-"Le compte avec son serveur, par exemple « @nom@mastodon.social », ou son "
-"url. Les autres serveurs du Fediverse qui implémentent l’api de Mastodon "
-"peuvent être utilisés."
-
-#: src/Form/LinksFieldset.php:17 src/Site/BlockLayout/Links.php:23
+#: src/Form/LinksFieldset.php:17 src/Site/BlockLayout/Links.php:25
 msgid "Links"
 msgstr "Liens"
 
@@ -1745,7 +1759,7 @@ msgstr "Html aside (fin)"
 msgid "Citation"
 msgstr "Citation"
 
-#: src/Site/ResourcePageBlockLayout/SeeAlso.php:19 config/module.config.php:287
+#: src/Site/ResourcePageBlockLayout/SeeAlso.php:19 config/module.config.php:283
 msgid "See also"
 msgstr "Voir aussi"
 
@@ -1788,7 +1802,7 @@ msgid "Collapsible (start)"
 msgstr "Repliable (début)"
 
 #: src/Site/ResourcePageBlockLayout/SimilarContent.php:22
-#: config/module.config.php:293
+#: config/module.config.php:289
 msgid "Similar content"
 msgstr "Contenus similaires"
 
@@ -1834,11 +1848,11 @@ msgstr "Html article (début)"
 msgid "Collapsible (end)"
 msgstr "Repliable (fin)"
 
-#: src/Site/BlockLayout/Showcase.php:46
+#: src/Site/BlockLayout/Showcase.php:47
 msgid "Showcase"
 msgstr "Vitrine"
 
-#: src/Site/BlockLayout/Showcase.php:201
+#: src/Site/BlockLayout/Showcase.php:202
 msgid ""
 "[Block Plus] Showcase is badly formatted. Save the following page manually: "
 "{site_slug}/{page_slug}."
@@ -1859,10 +1873,6 @@ msgstr "Métadonnées de la page (obsolète)"
 #: src/Site/BlockLayout/MappingMapSearch.php:14
 msgid "Map by search"
 msgstr "Carte par recherche"
-
-#: src/Site/BlockLayout/Bluesky.php:21
-msgid "Bluesky"
-msgstr "Bluesky"
 
 #: src/Site/BlockLayout/RedirectToUrl.php:15
 msgid "Redirect to url"
@@ -1912,23 +1922,11 @@ msgstr "Impossible de rendre la page miroir actuellement : {exception}."
 msgid "Search form and results"
 msgstr "Champ de recherche et résultats"
 
-#: src/Site/BlockLayout/Block.php:21
+#: src/Site/BlockLayout/Block.php:23
 msgid "Simple Block"
 msgstr "Bloc simple"
 
-#: src/Site/BlockLayout/AbstractSocialBlock.php:74
-msgid "A valid account is required to fetch messages."
-msgstr "Un compte valide est nécessaire pour récupérer les messages."
-
-#: src/Site/BlockLayout/AbstractSocialBlock.php:106
-msgid ""
-"The block {network} for page \"{page_slug}\" in site \"{site_slug}\" cannot "
-"get messages."
-msgstr ""
-"Le bloc {network} de la page « {page_slug} » du site « {site_slug} » ne peut "
-"pas récupérer les messages."
-
-#: src/Site/BlockLayout/TreeStructure.php:21
+#: src/Site/BlockLayout/TreeStructure.php:23
 msgid "Tree structure of resources"
 msgstr "Arborescence de ressources"
 
@@ -1944,17 +1942,29 @@ msgstr ""
 "Il convient d’indiquer une liste de ressources par type de ressource, via "
 "des requêtes formatées en json, pour le bloc D3 Graph de la page {page_url}."
 
-#: src/Site/BlockLayout/Twitter.php:30
-msgid "Twitter"
-msgstr "Twitter"
-
-#: src/Site/BlockLayout/Mastodon.php:22
-msgid "Mastodon (Fediverse)"
-msgstr "Mastodon (Fediverse)"
-
-#: src/Site/BlockLayout/ItemSetShowcase.php:21
+#: src/Site/BlockLayout/ItemSetShowcase.php:23
 msgid "Item set showcase"
 msgstr "Vitrine de collections"
+
+#: src/Site/BlockLayout/Social.php:65
+msgid "Social networks"
+msgstr "Réseaux sociaux"
+
+#: src/Site/BlockLayout/Social.php:149
+msgid "These accounts are not valid: {accounts}."
+msgstr "Ces comptes ne sont pas valides : {accounts}."
+
+#: src/Site/BlockLayout/Social.php:153
+msgid "A valid account is required to fetch messages."
+msgstr "Un compte valide est nécessaire pour récupérer les messages."
+
+#: src/Site/BlockLayout/Social.php:203
+msgid ""
+"The block social for page \"{page_slug}\" in site \"{site_slug}\" cannot get "
+"messages of {accounts}."
+msgstr ""
+"Le bloc social de la page « {page_slug} » du site « {site_slug} » ne peut "
+"pas récupérer les messages de {accounts}."
 
 #: src/Site/BlockLayout/ExternalContent.php:59
 msgid "External content"
@@ -2051,177 +2061,177 @@ msgstr "Ressource avec texte"
 msgid "A group of blocks with a heading, a media and a field for html."
 msgstr "Un groupe de blocs avec un titre, un média et un champ html."
 
-#: config/module.config.php:152
+#: config/module.config.php:148
 msgid "Block Plus: Home page"
 msgstr "Block Plus : Page d’accueil"
 
-#: config/module.config.php:153
+#: config/module.config.php:149
 msgid "Block Plus: Exhibit"
 msgstr "Block Plus : Exposition"
 
-#: config/module.config.php:154
+#: config/module.config.php:150
 msgid "Block Plus: Exhibit page"
 msgstr "Block Plus : Page d’exposition"
 
-#: config/module.config.php:155
+#: config/module.config.php:151
 msgid "Block Plus: Simple page"
 msgstr "Block Plus : Page simple"
 
-#: config/module.config.php:159
+#: config/module.config.php:155
 msgid "Block Plus: Asset with class and url"
 msgstr "Block Plus : Fichier avec classe et url"
 
-#: config/module.config.php:160
+#: config/module.config.php:156
 msgid "Block Plus: Bootstrap Hero"
 msgstr "Block Plus : Bootstrap Hero"
 
-#: config/module.config.php:161
+#: config/module.config.php:157
 msgid "Block Plus: Left Right"
 msgstr "Block Plus : Left Right"
 
-#: config/module.config.php:162
+#: config/module.config.php:158
 msgid "Block Plus: Partners"
 msgstr "Block Plus : Partenaires"
 
-#: config/module.config.php:163 config/module.config.php:189
-#: config/module.config.php:198 config/module.config.php:204
-#: config/module.config.php:221
+#: config/module.config.php:159 config/module.config.php:185
+#: config/module.config.php:194 config/module.config.php:200
+#: config/module.config.php:217
 msgid "Block Plus: Skip"
 msgstr "Block Plus : Ignorer"
 
-#: config/module.config.php:164
+#: config/module.config.php:160
 msgid "Block Plus: Asset (deprecated)"
 msgstr "Block Plus: Fichier (obsolète)"
 
-#: config/module.config.php:167
+#: config/module.config.php:163
 msgid "Block Plus: Arborescence"
 msgstr "Block Plus : Arborescence"
 
-#: config/module.config.php:168 config/module.config.php:196
+#: config/module.config.php:164 config/module.config.php:192
 msgid "Block Plus: Glossary"
 msgstr "Block Plus : Glossaire"
 
-#: config/module.config.php:169
+#: config/module.config.php:165
 msgid "Block Plus: Html"
 msgstr "Block Plus : Html"
 
-#: config/module.config.php:172
+#: config/module.config.php:168
 msgid "Block Plus: Card (template config)"
 msgstr "Block Plus : Carte (config de modèle)"
 
-#: config/module.config.php:173
+#: config/module.config.php:169
 msgid "Block Plus: Carousel"
 msgstr "Block Plus : Carousel"
 
-#: config/module.config.php:174
+#: config/module.config.php:170
 msgid "Block Plus: Filter by year"
 msgstr "Block Plus : Filtre par année"
 
-#: config/module.config.php:175
+#: config/module.config.php:171
 msgid "Block Plus: Gallery (square)"
 msgstr "Block Plus : Galerie (carré)"
 
-#: config/module.config.php:176
+#: config/module.config.php:172
 msgid "Block Plus: Gallery (medium)"
 msgstr "Block Plus : Galerie (moyen)"
 
-#: config/module.config.php:177
+#: config/module.config.php:173
 msgid "Block Plus: Gallery (medium, link to item)"
 msgstr "Block Plus : Galerie (moyen, lien vers le contenu)"
 
-#: config/module.config.php:178
+#: config/module.config.php:174
 msgid "Block Plus: Subjects"
 msgstr "Block Plus : Sujets"
 
-#: config/module.config.php:179
+#: config/module.config.php:175
 msgid "Block Plus: Timeline list"
 msgstr "Block Plus : Liste pour Timeline"
 
-#: config/module.config.php:180 config/module.config.php:224
+#: config/module.config.php:176 config/module.config.php:220
 msgid "Block Plus: Browse preview (deprecated)"
 msgstr "Block Plus : Aperçu des ressources (obsolète)"
 
-#: config/module.config.php:183 config/module.config.php:227
+#: config/module.config.php:179 config/module.config.php:223
 msgid "Block Plus: Include html from group"
 msgstr "Block Plus : Ajout du html du groupe"
 
-#: config/module.config.php:186
+#: config/module.config.php:182
 msgid "Block Plus: Heading link"
 msgstr "Block Plus : Titre avec lien"
 
-#: config/module.config.php:187
+#: config/module.config.php:183
 msgid "Block Plus: Details/summary (start)"
 msgstr "Block Plus : Détails/sommaire (début)"
 
-#: config/module.config.php:188
+#: config/module.config.php:184
 msgid "Block Plus: Details/summary (end)"
 msgstr "Block Plus : Détails/sommaire (fin)"
 
-#: config/module.config.php:192
+#: config/module.config.php:188
 msgid "Block Plus: Accordion (h3)"
 msgstr "Block Plus : Accordéon (h3)"
 
-#: config/module.config.php:193
+#: config/module.config.php:189
 msgid "Block Plus: Anchor for headings"
 msgstr "Block Plus : Ancre pour les en-têtes"
 
-#: config/module.config.php:194
+#: config/module.config.php:190
 msgid "Block Plus: Class to id"
 msgstr "Block Plus : Classe en id"
 
-#: config/module.config.php:195
+#: config/module.config.php:191
 msgid "Block Plus: Dialog (class for name)"
 msgstr "Block Plus : Dialogue (classe pour nom)"
 
-#: config/module.config.php:197
+#: config/module.config.php:193
 msgid "Block Plus: Page header"
 msgstr "Block Plus : En-tête de page"
 
-#: config/module.config.php:201
+#: config/module.config.php:197
 msgid "Block Plus: Item with metadata (deprecated)"
 msgstr "Block Plus : Contenu avec métadonnées (obsolète)"
 
-#: config/module.config.php:207
+#: config/module.config.php:203
 msgid "Block Plus: List of pages (deprecated)"
 msgstr "Block Plus : Liste des pages (obsolète)"
 
-#: config/module.config.php:210
+#: config/module.config.php:206
 msgid "Block Plus: List of sites (deprecated)"
 msgstr "Block Plus : Liste des sites (obsolète)"
 
-#: config/module.config.php:214
+#: config/module.config.php:210
 msgid "Block Plus: Item showcase (deprecated)"
 msgstr "Block Plus: Vitrine de contenu (obsolète)"
 
-#: config/module.config.php:215
+#: config/module.config.php:211
 msgid "Block Plus: Resource text (deprecated)"
 msgstr "Block Plus : Ressource avec texte (obsolète)"
 
-#: config/module.config.php:218
+#: config/module.config.php:214
 msgid "Block Plus: Page date time"
 msgstr "Block Plus : Page date heure"
 
-#: config/module.config.php:230
+#: config/module.config.php:226
 msgid "Block Plus: Table of contents (deprecated)"
 msgstr "Block Plus : Table des matières (obsolète)"
 
-#: config/module.config.php:247
+#: config/module.config.php:243
 msgid "Collapse the list of groups of blocks"
 msgstr "Replier la liste des groupes de blocs"
 
-#: config/module.config.php:248
+#: config/module.config.php:244
 msgid "Confirm download"
 msgstr "Confirmer le téléchargement"
 
-#: config/module.config.php:251
+#: config/module.config.php:247
 msgid "Expand to display the list of groups of blocks"
 msgstr "Déplier pour afficher la liste des groupes de blocs"
 
-#: config/module.config.php:252
+#: config/module.config.php:248
 msgid "Insert Footnotes"
 msgstr "Insérer des pieds de page"
 
-#: config/module.config.php:257
+#: config/module.config.php:253
 msgid ""
 "Please wait for previous group of blocks to be prepared before adding a new "
 "one."
@@ -2229,17 +2239,59 @@ msgstr ""
 "Veuillez attendre la finalisation du groupe de blocs précédent avant d’en "
 "ajouter un autre."
 
-#: config/module.config.php:259
+#: config/module.config.php:255
 msgid "This group does not contain any block."
 msgstr "Ce groupe ne contient aucun bloc."
 
-#: config/module.config.php:260
+#: config/module.config.php:256
 msgid "Url (deprecated)"
 msgstr "Url (obsolète)"
 
-#: config/module.config.php:346
+#: config/module.config.php:336
 msgid "Know more"
 msgstr "En savoir plus"
+
+#~ msgid ""
+#~ "The messages are fetched from a mirror site set in the main settings."
+#~ msgstr ""
+#~ "Les messages sont récupérés depuis un site miroir défini dans les "
+#~ "paramètres généraux."
+
+#~ msgid "Display retweets"
+#~ msgstr "Afficher les retweets"
+
+#~ msgid "Account"
+#~ msgstr "Compte"
+
+#~ msgid ""
+#~ "The handle of the account, for example \"name.bsky.social\", or its url."
+#~ msgstr ""
+#~ "L’identifiant du compte, par exemple « nom.bsky.social », ou son url."
+
+#~ msgid ""
+#~ "The account with its server, for example \"@name@mastodon.social\", or "
+#~ "its url. Other servers of the Fediverse that implement the api of "
+#~ "Mastodon can be used."
+#~ msgstr ""
+#~ "Le compte avec son serveur, par exemple « @nom@mastodon.social », ou son "
+#~ "url. Les autres serveurs du Fediverse qui implémentent l’api de Mastodon "
+#~ "peuvent être utilisés."
+
+#~ msgid "Bluesky"
+#~ msgstr "Bluesky"
+
+#~ msgid ""
+#~ "The block {network} for page \"{page_slug}\" in site \"{site_slug}\" "
+#~ "cannot get messages."
+#~ msgstr ""
+#~ "Le bloc {network} de la page « {page_slug} » du site « {site_slug} » ne "
+#~ "peut pas récupérer les messages."
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Mastodon (Fediverse)"
+#~ msgstr "Mastodon (Fediverse)"
 
 #~ msgid "A valid Twitter account is required to fetch messages."
 #~ msgstr ""

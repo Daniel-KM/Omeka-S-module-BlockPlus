@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 00:00+0000\n"
-"PO-Revision-Date: 2026-11-09 00:00+0000\n"
+"POT-Creation-Date: 2026-11-30 00:00+0000\n"
+"PO-Revision-Date: 2026-11-30 00:00+0000\n"
 "Last-Translator: Daniel Berthereau <Daniel.fr@Berthereau.net>\n"
 "Language-Team: Finnish (Finland) (https://app.transifex.com/omeka/teams/"
 "14184/fi_FI/)\n"
@@ -307,7 +307,7 @@ msgstr "Ei liittyviä resursseja."
 msgid "No similar resources."
 msgstr "Ei samankaltaisia resursseja."
 
-#: view/common/social-messages.phtml:21
+#: view/common/social-messages.phtml:22
 msgid "No message."
 msgstr "Ei viestiä."
 
@@ -1007,6 +1007,28 @@ msgstr ""
 "API:n sijaan, sillä API vaatii maksullisen tilin. Peilisivustojen luettelon "
 "voi määrittää {link}pääasetuksissa{link_end}."
 
+#: data/scripts/upgrade.php:2869
+msgid ""
+"The blocks Bluesky, Mastodon and Twitter are merged into the block \"Social "
+"networks\", that can display the messages of multiple accounts on multiple "
+"networks, sorted by date. {count} blocks were converted."
+msgstr ""
+"Bluesky-, Mastodon- ja Twitter-lohkot on yhdistetty lohkoon ”Sosiaalinen "
+"media”, joka voi näyttää usean tilin viestit useista verkoista päivämäärän "
+"mukaan järjestettyinä. {count} lohkoa muunnettiin."
+
+#: data/scripts/upgrade.php:2889
+msgid ""
+"These themes have templates for the blocks Bluesky, Mastodon or Twitter, "
+"that should be renamed for the block \"social\" (file \"view/common/block-"
+"layout/social.phtml\" and keys \"block_templates.social\" in theme.ini): "
+"{themes}."
+msgstr ""
+"Näillä teemoilla on mallipohjia Bluesky-, Mastodon- tai Twitter-lohkoille, "
+"ja ne tulee nimetä uudelleen social-lohkolle (tiedosto ”view/common/block-"
+"layout/social.phtml” ja avaimet ”block_templates.social” tiedostossa "
+"theme.ini): {themes}."
+
 #: Module.php:215
 msgid "The page model \"{page_model}\" does not exist."
 msgstr "Sivumallia \"{page_model}\" ei ole olemassa."
@@ -1081,7 +1103,7 @@ msgstr "Lohkoryhmä \"{label}\" ({name}) tallennettiin pääasetuksiin."
 msgid "Page models and blocks groups"
 msgstr "Sivumallit ja lohkoryhmät"
 
-#: Module.php:732 Module.php:740 config/module.config.php:256
+#: Module.php:732 Module.php:740 config/module.config.php:252
 msgid "Page metadata"
 msgstr "Sivun metatiedot"
 
@@ -1510,14 +1532,6 @@ msgstr ""
 "Aseta arvoksi 0, jotta rakenne on aluksi suljettu, tai suuri luku, jotta "
 "kaikki tasot näytetään."
 
-#: src/Form/TwitterFieldset.php:9
-msgid "The messages are fetched from a mirror site set in the main settings."
-msgstr "Viestit haetaan pääasetuksissa määritetyltä peilisivustolta."
-
-#: src/Form/TwitterFieldset.php:15
-msgid "Display retweets"
-msgstr "Näytä uudelleentwiittaukset"
-
 #: src/Form/ExternalContentFieldset.php:17
 msgid "Url (oEmbed or iframe)"
 msgstr "URL (oEmbed tai iframe)"
@@ -1591,23 +1605,33 @@ msgstr ""
 msgid "Cover image"
 msgstr "Kansikuva"
 
-#: src/Form/AbstractSocialFieldset.php:28
-msgid "Display reposts"
-msgstr "Näytä uudelleenjulkaisut"
+#: src/Form/SocialFieldset.php:21
+msgid "Accounts"
+msgstr "Tilit"
 
-#: src/Form/AbstractSocialFieldset.php:37
-msgid "Account"
-msgstr "Tili"
+#: src/Form/SocialFieldset.php:22
+msgid ""
+"One account by line. The network is detected from the format: "
+"\"@name@server\" or the url of the account for the Fediverse (Mastodon, "
+"etc.), a handle like \"name.bsky.social\" or the url for Bluesky, a simple "
+"name for Twitter, fetched from a mirror site set in the main settings. The "
+"network can be set as prefix: \"bluesky:\", \"fediverse:\" or \"x:\". The "
+"messages of all accounts are sorted by date."
+msgstr "Yksi tili riviä kohden. Verkko tunnistetaan muodosta: ”@nimi@palvelin” tai tilin osoite Fediverselle (Mastodon jne.), tunniste kuten ”nimi.bsky.social” tai osoite Blueskylle, pelkkä nimi Twitterille, jonka viestit haetaan yleisasetuksissa määritetyltä peilisivustolta. Verkko voidaan antaa etuliitteenä: ”bluesky:”, ”fediverse:” tai ”x:”. Kaikkien tilien viestit järjestetään päivämäärän mukaan."
 
-#: src/Form/AbstractSocialFieldset.php:50
+#: src/Form/SocialFieldset.php:39
 msgid "Number of messages"
 msgstr "Viestien määrä"
 
-#: src/Form/AbstractSocialFieldset.php:71
+#: src/Form/SocialFieldset.php:50
+msgid "Display reposts"
+msgstr "Näytä uudelleenjulkaisut"
+
+#: src/Form/SocialFieldset.php:60
 msgid "Display replies"
 msgstr "Näytä vastaukset"
 
-#: src/Form/AbstractSocialFieldset.php:81
+#: src/Form/SocialFieldset.php:70
 msgid ""
 "Privacy: the images of the messages are loaded by the browsers of the "
 "visitors from the servers of the network, that receive their ip address. So "
@@ -1617,12 +1641,6 @@ msgstr ""
 "Tietosuoja: vierailijoiden selaimet lataavat viestien kuvat suoraan "
 "verkoston palvelimilta, jotka saavat vierailijoiden IP-osoitteet. Siksi tämä "
 "lohko ei ole GDPR:n mukainen ilman vierailijoiden suostumusta."
-
-#: src/Form/BlueskyFieldset.php:9
-msgid ""
-"The handle of the account, for example \"name.bsky.social\", or its url."
-msgstr ""
-"Tilin käyttäjätunnus, esimerkiksi \"nimi.bsky.social\", tai sen URL-osoite."
 
 #: src/Form/MirrorPageFieldset.php:17
 msgid ""
@@ -1666,16 +1684,6 @@ msgstr ""
 "Luettelo kaksiosaisista taulukoista, joissa ovat avain ja arvo (erottimena "
 "\"=\")"
 
-#: src/Form/MastodonFieldset.php:9
-msgid ""
-"The account with its server, for example \"@name@mastodon.social\", or its "
-"url. Other servers of the Fediverse that implement the api of Mastodon can "
-"be used."
-msgstr ""
-"Tili palvelimineen, esimerkiksi \"@nimi@mastodon.social\", tai sen URL-"
-"osoite. Myös muita Fediversen palvelimia, jotka toteuttavat Mastodonin "
-"API:n, voi käyttää."
-
 #: src/Form/LinksFieldset.php:17 src/Site/BlockLayout/Links.php:23
 msgid "Links"
 msgstr "Linkit"
@@ -1705,7 +1713,7 @@ msgstr "HTML-sivuhuomautus (loppu)"
 msgid "Citation"
 msgstr "Viittaus"
 
-#: src/Site/ResourcePageBlockLayout/SeeAlso.php:19 config/module.config.php:287
+#: src/Site/ResourcePageBlockLayout/SeeAlso.php:19 config/module.config.php:283
 msgid "See also"
 msgstr "Katso myös"
 
@@ -1746,7 +1754,7 @@ msgid "Collapsible (start)"
 msgstr "Kutistettava (alku)"
 
 #: src/Site/ResourcePageBlockLayout/SimilarContent.php:22
-#: config/module.config.php:293
+#: config/module.config.php:289
 msgid "Similar content"
 msgstr "Samankaltainen sisältö"
 
@@ -1815,10 +1823,6 @@ msgstr "Sivun metatiedot (vanhentunut)"
 msgid "Map by search"
 msgstr "Kartta haun perusteella"
 
-#: src/Site/BlockLayout/Bluesky.php:21
-msgid "Bluesky"
-msgstr "Bluesky"
-
 #: src/Site/BlockLayout/RedirectToUrl.php:15
 msgid "Redirect to url"
 msgstr "Ohjaa URL-osoitteeseen"
@@ -1870,18 +1874,6 @@ msgstr "Hakulomake ja tulokset"
 msgid "Simple Block"
 msgstr "Yksinkertainen lohko"
 
-#: src/Site/BlockLayout/AbstractSocialBlock.php:74
-msgid "A valid account is required to fetch messages."
-msgstr "Viestien hakemiseen tarvitaan kelvollinen tili."
-
-#: src/Site/BlockLayout/AbstractSocialBlock.php:106
-msgid ""
-"The block {network} for page \"{page_slug}\" in site \"{site_slug}\" cannot "
-"get messages."
-msgstr ""
-"Sivuston \"{site_slug}\" sivun \"{page_slug}\" {network}-lohko ei pysty "
-"hakemaan viestejä."
-
 #: src/Site/BlockLayout/TreeStructure.php:21
 msgid "Tree structure of resources"
 msgstr "Resurssien puurakenne"
@@ -1898,17 +1890,29 @@ msgstr ""
 "Sivun {page_url} D3 Graph -lohkolle on määritettävä resurssiluettelo "
 "resurssin nimen mukaan ryhmiteltyinä JSON-kyselyinä."
 
-#: src/Site/BlockLayout/Twitter.php:30
-msgid "Twitter"
-msgstr "Twitter"
-
-#: src/Site/BlockLayout/Mastodon.php:22
-msgid "Mastodon (Fediverse)"
-msgstr "Mastodon (Fediverse)"
-
 #: src/Site/BlockLayout/ItemSetShowcase.php:21
 msgid "Item set showcase"
 msgstr "Kohdejoukon esittely"
+
+#: src/Site/BlockLayout/Social.php:65
+msgid "Social networks"
+msgstr "Sosiaalinen media"
+
+#: src/Site/BlockLayout/Social.php:149
+msgid "These accounts are not valid: {accounts}."
+msgstr "Nämä tilit eivät ole kelvollisia: {accounts}."
+
+#: src/Site/BlockLayout/Social.php:153
+msgid "A valid account is required to fetch messages."
+msgstr "Viestien hakemiseen tarvitaan kelvollinen tili."
+
+#: src/Site/BlockLayout/Social.php:203
+msgid ""
+"The block social for page \"{page_slug}\" in site \"{site_slug}\" cannot get "
+"messages of {accounts}."
+msgstr ""
+"Social-lohko sivulla ”{page_slug}” sivustolla ”{site_slug}” ei voi hakea "
+"tilien {accounts} viestejä."
 
 #: src/Site/BlockLayout/ExternalContent.php:59
 msgid "External content"
@@ -2003,194 +2007,235 @@ msgstr "Tekstiä sisältävä resurssi"
 msgid "A group of blocks with a heading, a media and a field for html."
 msgstr "Lohkoryhmä, jossa on otsikko, media ja HTML-kenttä."
 
-#: config/module.config.php:152
+#: config/module.config.php:148
 msgid "Block Plus: Home page"
 msgstr "Block Plus: Etusivu"
 
-#: config/module.config.php:153
+#: config/module.config.php:149
 msgid "Block Plus: Exhibit"
 msgstr "Block Plus: Näyttely"
 
-#: config/module.config.php:154
+#: config/module.config.php:150
 msgid "Block Plus: Exhibit page"
 msgstr "Block Plus: Näyttelysivu"
 
-#: config/module.config.php:155
+#: config/module.config.php:151
 msgid "Block Plus: Simple page"
 msgstr "Block Plus: Yksinkertainen sivu"
 
-#: config/module.config.php:159
+#: config/module.config.php:155
 msgid "Block Plus: Asset with class and url"
 msgstr "Block Plus: Aineisto, jolla on luokka ja URL-osoite"
 
-#: config/module.config.php:160
+#: config/module.config.php:156
 msgid "Block Plus: Bootstrap Hero"
 msgstr "Block Plus: Bootstrap Hero"
 
-#: config/module.config.php:161
+#: config/module.config.php:157
 msgid "Block Plus: Left Right"
 msgstr "Block Plus: Vasen–oikea"
 
-#: config/module.config.php:162
+#: config/module.config.php:158
 msgid "Block Plus: Partners"
 msgstr "Block Plus: Kumppanit"
 
-#: config/module.config.php:163 config/module.config.php:189
-#: config/module.config.php:198 config/module.config.php:204
-#: config/module.config.php:221
+#: config/module.config.php:159 config/module.config.php:185
+#: config/module.config.php:194 config/module.config.php:200
+#: config/module.config.php:217
 msgid "Block Plus: Skip"
 msgstr "Block Plus: Ohita"
 
-#: config/module.config.php:164
+#: config/module.config.php:160
 msgid "Block Plus: Asset (deprecated)"
 msgstr "Block Plus: Aineisto (vanhentunut)"
 
-#: config/module.config.php:167
+#: config/module.config.php:163
 msgid "Block Plus: Arborescence"
 msgstr "Block Plus: Puurakenne"
 
-#: config/module.config.php:168 config/module.config.php:196
+#: config/module.config.php:164 config/module.config.php:192
 msgid "Block Plus: Glossary"
 msgstr "Block Plus: Sanasto"
 
-#: config/module.config.php:169
+#: config/module.config.php:165
 msgid "Block Plus: Html"
 msgstr "Block Plus: HTML"
 
-#: config/module.config.php:172
+#: config/module.config.php:168
 msgid "Block Plus: Card (template config)"
 msgstr "Block Plus: Kortti (mallipohjan määritys)"
 
-#: config/module.config.php:173
+#: config/module.config.php:169
 msgid "Block Plus: Carousel"
 msgstr "Block Plus: Karuselli"
 
-#: config/module.config.php:174
+#: config/module.config.php:170
 msgid "Block Plus: Filter by year"
 msgstr "Block Plus: Suodatus vuoden mukaan"
 
-#: config/module.config.php:175
+#: config/module.config.php:171
 msgid "Block Plus: Gallery (square)"
 msgstr "Block Plus: Galleria (neliö)"
 
-#: config/module.config.php:176
+#: config/module.config.php:172
 msgid "Block Plus: Gallery (medium)"
 msgstr "Block Plus: Galleria (keskikoko)"
 
-#: config/module.config.php:177
+#: config/module.config.php:173
 msgid "Block Plus: Gallery (medium, link to item)"
 msgstr "Block Plus: Galleria (keskikoko, linkki kohteeseen)"
 
-#: config/module.config.php:178
+#: config/module.config.php:174
 msgid "Block Plus: Subjects"
 msgstr "Block Plus: Aiheet"
 
-#: config/module.config.php:179
+#: config/module.config.php:175
 msgid "Block Plus: Timeline list"
 msgstr "Block Plus: Aikajanalista"
 
-#: config/module.config.php:180 config/module.config.php:224
+#: config/module.config.php:176 config/module.config.php:220
 msgid "Block Plus: Browse preview (deprecated)"
 msgstr "Block Plus: Selausesikatselu (vanhentunut)"
 
-#: config/module.config.php:183 config/module.config.php:227
+#: config/module.config.php:179 config/module.config.php:223
 msgid "Block Plus: Include html from group"
 msgstr "Block Plus: Sisällytä ryhmän HTML"
 
-#: config/module.config.php:186
+#: config/module.config.php:182
 msgid "Block Plus: Heading link"
 msgstr "Block Plus: Otsikkolinkki"
 
-#: config/module.config.php:187
+#: config/module.config.php:183
 msgid "Block Plus: Details/summary (start)"
 msgstr "Block Plus: Tiedot/yhteenveto (alku)"
 
-#: config/module.config.php:188
+#: config/module.config.php:184
 msgid "Block Plus: Details/summary (end)"
 msgstr "Block Plus: Tiedot/yhteenveto (loppu)"
 
-#: config/module.config.php:192
+#: config/module.config.php:188
 msgid "Block Plus: Accordion (h3)"
 msgstr "Block Plus: Haitari (h3)"
 
-#: config/module.config.php:193
+#: config/module.config.php:189
 msgid "Block Plus: Anchor for headings"
 msgstr "Block Plus: Otsikoiden ankkuri"
 
-#: config/module.config.php:194
+#: config/module.config.php:190
 msgid "Block Plus: Class to id"
 msgstr "Block Plus: Luokka tunnukseksi"
 
-#: config/module.config.php:195
+#: config/module.config.php:191
 msgid "Block Plus: Dialog (class for name)"
 msgstr "Block Plus: Valintaikkuna (nimen luokka)"
 
-#: config/module.config.php:197
+#: config/module.config.php:193
 msgid "Block Plus: Page header"
 msgstr "Block Plus: Sivun ylätunniste"
 
-#: config/module.config.php:201
+#: config/module.config.php:197
 msgid "Block Plus: Item with metadata (deprecated)"
 msgstr "Block Plus: Metatietoja sisältävä kohde (vanhentunut)"
 
-#: config/module.config.php:207
+#: config/module.config.php:203
 msgid "Block Plus: List of pages (deprecated)"
 msgstr "Block Plus: Sivuluettelo (vanhentunut)"
 
-#: config/module.config.php:210
+#: config/module.config.php:206
 msgid "Block Plus: List of sites (deprecated)"
 msgstr "Block Plus: Sivustoluettelo (vanhentunut)"
 
-#: config/module.config.php:214
+#: config/module.config.php:210
 msgid "Block Plus: Item showcase (deprecated)"
 msgstr "Block Plus: Kohteen esittely (vanhentunut)"
 
-#: config/module.config.php:215
+#: config/module.config.php:211
 msgid "Block Plus: Resource text (deprecated)"
 msgstr "Block Plus: Resurssin teksti (vanhentunut)"
 
-#: config/module.config.php:218
+#: config/module.config.php:214
 msgid "Block Plus: Page date time"
 msgstr "Block Plus: Sivun päivämäärä ja aika"
 
-#: config/module.config.php:230
+#: config/module.config.php:226
 msgid "Block Plus: Table of contents (deprecated)"
 msgstr "Block Plus: Sisällysluettelo (vanhentunut)"
 
-#: config/module.config.php:247
+#: config/module.config.php:243
 msgid "Collapse the list of groups of blocks"
 msgstr "Pienennä lohkoryhmäluettelo"
 
-#: config/module.config.php:248
+#: config/module.config.php:244
 msgid "Confirm download"
 msgstr "Vahvista lataus"
 
-#: config/module.config.php:251
+#: config/module.config.php:247
 msgid "Expand to display the list of groups of blocks"
 msgstr "Laajenna lohkoryhmäluettelo näkyviin"
 
-#: config/module.config.php:252
+#: config/module.config.php:248
 msgid "Insert Footnotes"
 msgstr "Lisää alaviitteet"
 
-#: config/module.config.php:257
+#: config/module.config.php:253
 msgid ""
 "Please wait for previous group of blocks to be prepared before adding a new "
 "one."
 msgstr ""
 "Odota, että edellinen lohkoryhmä on valmisteltu, ennen kuin lisäät uuden."
 
-#: config/module.config.php:259
+#: config/module.config.php:255
 msgid "This group does not contain any block."
 msgstr "Tämä ryhmä ei sisällä yhtään lohkoa."
 
-#: config/module.config.php:260
+#: config/module.config.php:256
 msgid "Url (deprecated)"
 msgstr "URL-osoite (vanhentunut)"
 
-#: config/module.config.php:346
+#: config/module.config.php:336
 msgid "Know more"
 msgstr "Lue lisää"
+
+#~ msgid ""
+#~ "The messages are fetched from a mirror site set in the main settings."
+#~ msgstr "Viestit haetaan pääasetuksissa määritetyltä peilisivustolta."
+
+#~ msgid "Display retweets"
+#~ msgstr "Näytä uudelleentwiittaukset"
+
+#~ msgid "Account"
+#~ msgstr "Tili"
+
+#~ msgid ""
+#~ "The handle of the account, for example \"name.bsky.social\", or its url."
+#~ msgstr ""
+#~ "Tilin käyttäjätunnus, esimerkiksi \"nimi.bsky.social\", tai sen URL-"
+#~ "osoite."
+
+#~ msgid ""
+#~ "The account with its server, for example \"@name@mastodon.social\", or "
+#~ "its url. Other servers of the Fediverse that implement the api of "
+#~ "Mastodon can be used."
+#~ msgstr ""
+#~ "Tili palvelimineen, esimerkiksi \"@nimi@mastodon.social\", tai sen URL-"
+#~ "osoite. Myös muita Fediversen palvelimia, jotka toteuttavat Mastodonin "
+#~ "API:n, voi käyttää."
+
+#~ msgid "Bluesky"
+#~ msgstr "Bluesky"
+
+#~ msgid ""
+#~ "The block {network} for page \"{page_slug}\" in site \"{site_slug}\" "
+#~ "cannot get messages."
+#~ msgstr ""
+#~ "Sivuston \"{site_slug}\" sivun \"{page_slug}\" {network}-lohko ei pysty "
+#~ "hakemaan viestejä."
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Mastodon (Fediverse)"
+#~ msgstr "Mastodon (Fediverse)"
 
 #~ msgid ""
 #~ "The D3.js library has been upgraded from version 3 to version 7.9. If you "
