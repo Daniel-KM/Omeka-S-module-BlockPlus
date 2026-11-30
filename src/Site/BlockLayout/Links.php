@@ -13,6 +13,8 @@ use Omeka\Stdlib\ErrorStore;
 
 class Links extends AbstractBlockLayout implements TemplateableBlockLayoutInterface
 {
+    use FulltextTrait;
+
     /**
      * The default partial view script.
      */
@@ -80,6 +82,6 @@ class Links extends AbstractBlockLayout implements TemplateableBlockLayoutInterf
 
     public function getFulltextText(PhpRenderer $view, SitePageBlockRepresentation $block)
     {
-        return strip_tags($this->render($view, $block));
+        return $this->renderFulltext($view, $block);
     }
 }

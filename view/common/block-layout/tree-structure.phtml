@@ -18,7 +18,7 @@ $escapeAttr = $plugins->get('escapeHtmlAttr');
 $maxLevel = 20;
 // Allow to get url quickly.
 $tempPlaceholder = '00999999990999999001';
-$url = strtr($url('site/resource-id', ['controller' => 'controller', 'action' => 'show', 'id' => $tempPlaceholder], true), ['controller' => '{controller}', $tempPlaceholder => '{reference}']);
+$url = strtr($url('site/resource-id', ['site-slug' => $block->page()->site()->slug(), 'controller' => 'controller', 'action' => 'show', 'id' => $tempPlaceholder], true), ['controller' => '{controller}', $tempPlaceholder => '{reference}']);
 $resourceNames = [
     'items' => 'item',
     'item_sets' => 'item-set',

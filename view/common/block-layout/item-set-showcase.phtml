@@ -21,12 +21,14 @@ $defaultThumbnail = '<img loading="lazy" src="' . $escapeAttr($defaultThumbnail)
 
 $filterLocale = (bool) $this->siteSetting('filter_locale_values');
 $lang = $filterLocale ? $this->lang() : null;
+
+$siteSlug = $block->page()->site()->slug();
 ?>
 
 <div class="block item-set-showcase">
     <?php
     foreach ($itemSets as $itemSet):
-        $itemSetUrl = $itemSet->siteUrl();
+        $itemSetUrl = $itemSet->siteUrl($siteSlug);
         if (in_array('thumbnail', $components)) {
             $itemSetThumbnail = $thumbnail($itemSet, $thumbnailType) ?: $defaultThumbnail;
             $render = $hyperlink->raw($itemSetThumbnail, $itemSetUrl);

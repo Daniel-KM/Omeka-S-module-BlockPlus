@@ -11,6 +11,8 @@ use Omeka\Site\BlockLayout\TemplateableBlockLayoutInterface;
 
 class Block extends AbstractBlockLayout implements TemplateableBlockLayoutInterface
 {
+    use FulltextTrait;
+
     /**
      * The default partial view script.
      */
@@ -118,6 +120,6 @@ class Block extends AbstractBlockLayout implements TemplateableBlockLayoutInterf
 
     public function getFulltextText(PhpRenderer $view, SitePageBlockRepresentation $block)
     {
-        return strip_tags((string) $this->render($view, $block));
+        return $this->renderFulltext($view, $block);
     }
 }

@@ -17,6 +17,7 @@ use Omeka\Stdlib\ErrorStore;
 class Showcase extends AbstractBlockLayout implements TemplateableBlockLayoutInterface
 {
     use CommonTrait;
+    use FulltextTrait;
 
     /**
      * The default partial view script.
@@ -149,7 +150,7 @@ class Showcase extends AbstractBlockLayout implements TemplateableBlockLayoutInt
 
     public function getFulltextText(PhpRenderer $view, SitePageBlockRepresentation $block)
     {
-        return strip_tags((string) $this->render($view, $block));
+        return $this->renderFulltext($view, $block);
     }
 
     /**
