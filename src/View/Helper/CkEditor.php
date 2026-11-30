@@ -86,10 +86,17 @@ class CkEditor extends AbstractHelper
         // DataTypeRdf is not active yet (state "needs upgrade"), so it is
         // checked too: an empty path would make CKEditor look for the plugin
         // in its own directory.
-        $footnotesPluginPath = dirname(__DIR__, 4) . '/DataTypeRdf/asset/vendor/ckeditor-footnotes/footnotes/plugin.js';
-        $footnotesBaseUrl = file_exists($footnotesPluginPath)
-            ? (string) $assetUrl('vendor/ckeditor-footnotes/footnotes/', 'DataTypeRdf')
-            : '';
+        $footnotesBaseUrl = '';
+        foreach ([
+            OMEKA_PATH . '/modules/DataTypeRdf',
+            OMEKA_PATH . '/composer-addons/modules/DataTypeRdf',
+            dirname(__DIR__, 4) . '/DataTypeRdf',
+        ] as $dataTypeRdfPath) {
+            if (file_exists($dataTypeRdfPath . '/asset/vendor/ckeditor-footnotes/footnotes/plugin.js')) {
+                $footnotesBaseUrl = (string) $assetUrl('vendor/ckeditor-footnotes/footnotes/', 'DataTypeRdf');
+                break;
+            }
+        }
         $hasFootnotes = (bool) $footnotesBaseUrl;
         if ($hasFootnotes) {
             $footnotesUrl = $escapeJs($footnotesBaseUrl);
