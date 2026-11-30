@@ -8,7 +8,7 @@ Block Plus (module for Omeka S)
 [Block Plus] is a module for [Omeka S] that adds page models and new blocks for
 the editorial pages and improves some of the existing ones: image gallery,
 D3 graph, mirror page, search form, item set showcase, exhibits, footnotes, last
-messages of Bluesky, Mastodon and Twitter, etc.
+messages of social networks (Bluesky, Fediverse, Twitter), etc.
 Some resource page blocks are implemented too: previous/next resource, section,
 etc.
 
@@ -316,14 +316,6 @@ To use them, simply select the wanted template:
 
 ![browse-preview-carousel](data/images/browse-preview-carousel.png)
 
-#### Bluesky
-
-Display the last messages from an account on [Bluesky]. The account may be set
-as a handle (`psl-univ.bsky.social`), with an `@` or as an url
-(`https://bsky.app/profile/psl-univ.bsky.social`). The messages are fetched via
-the public api, without authentication. Reposts and replies are skipped by
-default. The messages are cached like for the block [Twitter](#twitter).
-
 #### Buttons
 
 This block displays buttons to share the current page in a privacy-compliant way.
@@ -538,16 +530,6 @@ sites.
 
 This feature may be integrated in the core.
 
-#### Mastodon (Fediverse)
-
-Display the last messages from an account on [Mastodon] or on another server of
-the [Fediverse] that implements the api of Mastodon (Pleroma, Akkoma, Friendica,
-GoToSocial when public, etc.). The account is set with its server, for example
-`@name@mastodon.social`, or as an url (`https://mastodon.social/@name`). The
-messages are fetched via the public api of its server, without authentication.
-Boosts and replies are skipped by default. The messages are cached like for the
-block [Twitter](#twitter).
-
 #### Messages
 
 Display the messages (notice, warning and errors), like in admin. This block may
@@ -599,6 +581,53 @@ url.
 A template is available:
 - showcase-html: prepend html when it is in a group of blocks with html.
 
+#### Social networks
+
+Display the last messages of one or more accounts on [Bluesky], on [Mastodon] or
+on another server of the [Fediverse] that implements the api of Mastodon
+(Pleroma, Akkoma, Friendica, GoToSocial when public, etc.), and on [Twitter]
+(X). The messages of all accounts are merged and sorted by date, and the number
+of messages is the total. Reposts and replies are skipped by default.
+
+The accounts are set one by line. The network is detected from the format:
+- Fediverse: the account with its server, `@name@mastodon.social`, or its url,
+  `https://mastodon.social/@name`;
+- Bluesky: a handle, `psl-univ.bsky.social`, a custom domain, a did, or the url
+  `https://bsky.app/profile/psl-univ.bsky.social`;
+- Twitter: a simple name, `psl_univ`, or an url, `https://x.com/psl_univ`.
+
+The network can be set as prefix when needed: `bluesky:`, `fediverse:` or `x:`.
+
+The messages of Bluesky and of the Fediverse are fetched via the public api,
+without authentication. The api of Twitter requires a paid account, so the
+messages are fetched from the rss feed of a mirror site, a [Nitter] instance.
+The instances are often closed or protected against bots, so a list of them can
+be set in the main settings: they are checked in turn until one returns a valid
+feed. The links to the mirror are replaced by links to Twitter and the content
+of the messages is purified.
+
+The messages are cached for one hour by account in the directory
+`files/cache/blockplus`, so each network is requested once an hour at most. When
+a network is not available, the last cached messages are displayed and the
+network is requested again ten minutes later only, so the display of the page is
+not slowed down.
+
+The template of the block is `common/block-layout/social` and the list of
+messages is the partial `common/social-messages`. Each message has the class of
+its network, for example `network-bluesky`. Both can be overridden in the theme.
+
+This block replaces the blocks Bluesky, Mastodon and Twitter of version 3.4.47
+and of the module BlockPlusTwitter: they are converted during the upgrade. The
+templates of these blocks in a theme should be renamed for the block `social`.
+
+**Privacy**: only the text of the messages is cached on the server. The images
+of the messages are loaded by the browsers of the visitors from the servers of
+the network (`pbs.twimg.com` for Twitter, `cdn.bsky.app` for Bluesky, or the
+server of the account for the Fediverse), that receive their ip address and the
+data of their browser. So this block is not compliant with the [GDPR] without
+the consent of the visitors. To avoid it, override the template to remove the
+images or manage the consent of the visitors with the theme.
+
 #### Table of contents (improvement)
 
 The table can be displayed from the root if wanted.
@@ -609,35 +638,6 @@ This feature may be integrated in the core.
 
 Display a tree structure from selected resources. The structure is generally
 built from the property Dublin Core : Has Part.
-
-#### Twitter
-
-Display the last messages from an account on [Twitter] (X). The account may be
-set as a name (`psl_univ`), with an `@` or as an url (`https://x.com/psl_univ`).
-Retweets and replies are skipped by default.
-
-The api of Twitter requires a paid account, so the messages are fetched from the
-rss feed of a mirror site, a [Nitter] instance. The instances are often closed
-or protected against bots, so a list of them can be set in the main settings:
-they are checked in turn until one returns a valid feed. The links to the mirror
-are replaced by links to Twitter and the content of the messages is purified.
-
-The messages are cached for one hour in the directory `files/cache/blockplus`,
-so the mirror is requested once an hour at most. When no mirror is available,
-the last cached messages are displayed and the mirrors are requested again ten
-minutes later only, so the display of the page is not slowed down.
-
-The three blocks Bluesky, Mastodon and Twitter share the same partial for the
-list of messages, `common/social-messages`, that can be overridden in the theme
-like the template of each block.
-
-**Privacy**: only the text of the messages is cached on the server. The images
-of the messages are loaded by the browsers of the visitors from the servers of
-the network (`pbs.twimg.com` for Twitter, `cdn.bsky.app` for Bluesky, or the
-server of the account for Mastodon), that receive their ip address and the data
-of their browser. So these blocks are not compliant with the [GDPR] without the
-consent of the visitors. To avoid it, override the template to remove the images
-or manage the consent of the visitors with the theme.
 
 ### New Resource page blocks
 
@@ -1047,7 +1047,7 @@ See above.
 
 See above.
 
-#### Twitter
+#### Social networks
 
 See above.
 
