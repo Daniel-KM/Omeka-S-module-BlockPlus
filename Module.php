@@ -45,6 +45,13 @@ class Module extends AbstractModule
 
     const NAMESPACE = __NAMESPACE__;
 
+    protected function postInstall(): void
+    {
+        // The subtitles are used as tracks of the videos.
+        $this->allowMediaTypes(['application/x-subrip', 'text/vtt'], ['srt', 'vtt']);
+        $this->postInstallAuto();
+    }
+
     protected function preInstall(): void
     {
         $services = $this->getServiceLocator();

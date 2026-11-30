@@ -2892,3 +2892,11 @@ if (version_compare((string) $oldVersion, '3.4.48', '<')) {
         $messenger->addWarning($message);
     }
 }
+
+if (version_compare((string) $oldVersion, '3.4.49', '<')) {
+    $this->allowMediaTypes(['application/x-subrip', 'text/vtt'], ['srt', 'vtt']);
+    $message = new PsrMessage(
+        'The subtitles of the videos (WebVTT and SubRip files of the same item) are displayed as tracks of the player.' // @translate
+    );
+    $messenger->addSuccess($message);
+}

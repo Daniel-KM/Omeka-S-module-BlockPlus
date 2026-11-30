@@ -19,6 +19,12 @@ return [
     'listeners' => [
         Mvc\MvcListeners::class,
     ],
+    'file_renderers' => [
+        'invokables' => [
+            // Overridden by module DerivativeMedia, loaded after this module.
+            'video' => Media\FileRenderer\VideoRenderer::class,
+        ],
+    ],
     'view_manager' => [
         'template_path_stack' => [
             dirname(__DIR__) . '/view',
