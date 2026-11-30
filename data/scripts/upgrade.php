@@ -2843,3 +2843,52 @@ if (version_compare((string) $oldVersion, '3.4.47', '<')) {
     );
     $messenger->addSuccess($message->setEscapeHtml(false));
 }
+
+if (version_compare((string) $oldVersion, '3.4.48', '<')) {
+    // The blocks Bluesky, Mastodon and Twitter are merged into the block
+    // Social. The accounts are already normalized, so the network is detected.
+    $blocks = $connection->executeQuery(
+        'SELECT `id`, `data` FROM `site_page_block` WHERE `layout` IN ("bluesky", "mastodon", "twitter")'
+    )->fetchAllKeyValue();
+    foreach ($blocks as $id => $blockData) {
+        $blockData = json_decode((string) $blockData, true) ?: [];
+        $account = trim((string) ($blockData['account'] ?? ''));
+        $newData = [
+            'accounts' => $account === '' ? [] : [$account],
+            'limit' => $blockData['limit'] ?? 1,
+            'reposts' => (bool) ($blockData['reposts'] ?? $blockData['retweet'] ?? false),
+            'replies' => (bool) ($blockData['replies'] ?? false),
+        ];
+        $connection->executeStatement(
+            'UPDATE `site_page_block` SET `layout` = "social", `data` = ? WHERE `id` = ?',
+            [json_encode($newData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), $id]
+        );
+    }
+
+    $message = new PsrMessage(
+        'The blocks Bluesky, Mastodon and Twitter are merged into the block "Social networks", that can display the messages of multiple accounts on multiple networks, sorted by date. {count} blocks were converted.', // @translate
+        ['count' => count($blocks)]
+    );
+    $messenger->addSuccess($message);
+
+    // The templates of the previous blocks are no longer used.
+    $themes = [];
+    foreach ([OMEKA_PATH . '/themes', OMEKA_PATH . '/composer-addons/themes'] as $themesPath) {
+        foreach (glob($themesPath . '/*', GLOB_ONLYDIR) ?: [] as $themePath) {
+            $files = preg_grep('~/(?:bluesky|mastodon|twitter)[^/]*\.phtml$~', glob($themePath . '/view/common/block-layout/*.phtml') ?: []);
+            $ini = is_readable($themePath . '/config/theme.ini')
+                ? (string) file_get_contents($themePath . '/config/theme.ini')
+                : '';
+            if ($files || preg_match('~^\s*block_templates\.(?:bluesky|mastodon|twitter)\.~m', $ini)) {
+                $themes[] = basename($themePath);
+            }
+        }
+    }
+    if ($themes) {
+        $message = new PsrMessage(
+            'These themes have templates for the blocks Bluesky, Mastodon or Twitter, that should be renamed for the block "social" (file "view/common/block-layout/social.phtml" and keys "block_templates.social" in theme.ini): {themes}.', // @translate
+            ['themes' => implode(', ', array_unique($themes))]
+        );
+        $messenger->addWarning($message);
+    }
+}
