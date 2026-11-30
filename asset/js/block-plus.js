@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(function() {
 
     $(document).on('click', '.dialog-header-close-button', function(e) {
         const dialog = this.closest('dialog.popup-dialog');
@@ -17,7 +17,7 @@ $(document).ready(function() {
             $('body').removeClass('dialog-opened');
             if ($(dialog).is(':hidden')) {
                 $('body').addClass('dialog-opened');
-                dialog.show();
+                dialog.showModal();
             } else {
                 dialog.close();
             }

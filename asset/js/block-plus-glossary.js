@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(function() {
     // Omeka.jsTranslate() exists only when the theme calls the view helper
     // jsTranslate(), so fallback to the original string.
     const jsTranslate = (str) => typeof Omeka !== 'undefined' && typeof Omeka.jsTranslate === 'function'

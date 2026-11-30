@@ -69,7 +69,7 @@
         sidebar.find('.asset-resource-link .o-icon-external').prop('hidden', true);
     }
 
-    $(document).ready(function () {
+    $(function () {
         var translate = {
             resource: $('body').data('translateAssetLinkResource') || 'Resource link',
             preview: $('body').data('translateAssetLinkPreview') || 'Preview',

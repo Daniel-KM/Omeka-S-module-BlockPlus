@@ -33,7 +33,7 @@
         })
     }
 
-    $(document).ready(function () {
+    $(function () {
 
         // ckeditor for html textarea.
         // Override the feature in site-page-edit.
@@ -137,7 +137,7 @@
                 } else {
                     val = isValueMultiple ? value[0] : value;
                     input.val(val);
-                    if ($.isFunction(input.trigger)) input.trigger('change');
+                    if (typeof input.trigger === 'function') input.trigger('change');
                 }
             }
 
@@ -238,7 +238,7 @@
                 // The layout should use "o:layout" but "layout" is allowed for simplicity.
                 const blockLayout = groupedBlockData['o:layout'] ?? groupedBlockData['layout'] ?? null;
                 if (blockLayout) {
-                    $(`#new-block button[value="${blockLayout}"]`).click();
+                    $(`#new-block button[value="${blockLayout}"]`).trigger('click');
                     addBlockGroupPlus.data('total-blocks', addBlockGroupPlus.data('total-blocks') + 1);
                 }
             });

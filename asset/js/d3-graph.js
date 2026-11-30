@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(function() {
 
     /**
      * Force-directed graph using D3 v7.9.
