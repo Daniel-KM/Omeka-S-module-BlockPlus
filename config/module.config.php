@@ -46,22 +46,20 @@ return [
         'invokables' => [
             'assetLinks' => Site\BlockLayout\AssetLinks::class,
             'block' => Site\BlockLayout\Block::class,
-            'bluesky' => Site\BlockLayout\Bluesky::class,
             'buttons' => Site\BlockLayout\Buttons::class,
             'd3Graph' => Site\BlockLayout\D3Graph::class,
             'heading' => Site\BlockLayout\Heading::class,
             'itemSetShowcase' => Site\BlockLayout\ItemSetShowcase::class,
             'links' => Site\BlockLayout\Links::class,
             'listOfSites' => Site\BlockLayout\ListOfSites::class,
-            'mastodon' => Site\BlockLayout\Mastodon::class,
             'messages' => Site\BlockLayout\Messages::class,
             'pageMetadata' => Site\BlockLayout\PageMetadata::class,
             'redirectToUrl' => Site\BlockLayout\RedirectToUrl::class,
             'searchForm' => Site\BlockLayout\SearchForm::class,
             'searchResults' => Site\BlockLayout\SearchResults::class,
+            'social' => Site\BlockLayout\Social::class,
             'tableOfContents' => Site\BlockLayout\TableOfContents::class,
             'treeStructure' => Site\BlockLayout\TreeStructure::class,
-            'twitter' => Site\BlockLayout\Twitter::class,
         ],
         'factories' => [
             'externalContent' => Service\BlockLayout\ExternalContentFactory::class,
@@ -110,22 +108,20 @@ return [
         'invokables' => [
             // Blocks.
             Form\BlockFieldset::class => Form\BlockFieldset::class,
-            Form\BlueskyFieldset::class => Form\BlueskyFieldset::class,
             Form\ButtonsFieldset::class => Form\ButtonsFieldset::class,
             Form\D3GraphFieldset::class => Form\D3GraphFieldset::class,
             Form\ExternalContentFieldset::class => Form\ExternalContentFieldset::class,
             Form\HeadingFieldset::class => Form\HeadingFieldset::class,
             Form\ItemSetShowcaseFieldset::class => Form\ItemSetShowcaseFieldset::class,
             Form\ListOfSitesFieldset::class => Form\ListOfSitesFieldset::class,
-            Form\MastodonFieldset::class => Form\MastodonFieldset::class,
             Form\MirrorPageFieldset::class => Form\MirrorPageFieldset::class,
             Form\PageMetadataFieldset::class => Form\PageMetadataFieldset::class,
             Form\RedirectToUrlFieldset::class => Form\RedirectToUrlFieldset::class,
             Form\SearchResultsFieldset::class => Form\SearchResultsFieldset::class,
             Form\ShowcaseFieldset::class => Form\ShowcaseFieldset::class,
+            Form\SocialFieldset::class => Form\SocialFieldset::class,
             Form\TableOfContentsFieldset::class => Form\TableOfContentsFieldset::class,
             Form\TreeStructureFieldset::class => Form\TreeStructureFieldset::class,
-            Form\TwitterFieldset::class => Form\TwitterFieldset::class,
             // Main and site config.
             Form\SettingsFieldset::class => Form\SettingsFieldset::class,
             Form\SiteSettingsFieldset::class => Form\SiteSettingsFieldset::class,
@@ -305,12 +301,6 @@ return [
                 'params' => '',
                 'params_type' => 'auto',
             ],
-            'bluesky' => [
-                'account' => '',
-                'limit' => 1,
-                'reposts' => false,
-                'replies' => false,
-            ],
             'buttons' => [
                 'buttons' => [],
                 'display_as_button' => false,
@@ -383,12 +373,6 @@ return [
                 // This is a derivative from block Mapping Map Query from module Mapping.
                 // The form and data the same than the original block.
             ],
-            'mastodon' => [
-                'account' => '',
-                'limit' => 1,
-                'reposts' => false,
-                'replies' => false,
-            ],
             'messages' => [
             ],
             'mirrorPage' => [
@@ -441,6 +425,12 @@ return [
                 'thumbnail_type' => 'square',
                 'show_title_option' => 'item_title',
             ],
+            'social' => [
+                'accounts' => [],
+                'limit' => 3,
+                'reposts' => false,
+                'replies' => false,
+            ],
             'tableOfContents' => [
                 'depth' => 1,
                 'root' => false,
@@ -449,12 +439,6 @@ return [
                 'root' => '',
                 'term' => 'dcterms:hasPart',
                 'expanded' => 0,
-            ],
-            'twitter' => [
-                'account' => '',
-                'limit' => 1,
-                'retweet' => false,
-                'replies' => false,
             ],
         ],
     ],

@@ -1,10 +1,11 @@
 <?php
 /**
- * List of the last messages of an account on a social network.
+ * List of the last messages of accounts on social networks.
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
- * @var array $account Keys "id", "name", "fullname" and "url".
- * @var array $messages
+ * @var array $account Keys "id", "name", "fullname" and "url". Used when a
+ *   message has no own account.
+ * @var array $messages Each message may have the keys "network" and "account".
  *
  * @see \BlockPlus\Stdlib\AbstractSocialFeed for the structure of messages.
  */
@@ -22,14 +23,16 @@ $i18n = $plugins->get('i18n');
 <?php else: ?>
 <ul class="messages">
     <?php foreach ($messages as $message):
+    $messageAccount = $message['account'] ?? $account;
     // A repost displays its author.
     $isRepost = !empty($message['is_retweet']) && !empty($message['author']) && !empty($message['author_url']);
+    $classes = array_filter([empty($message['network']) ? null : 'network-' . $message['network'], $isRepost ? 'repost' : null]);
     ?>
-    <li data-id="<?= $escapeAttr($message['id']) ?>"<?= $isRepost ? ' class="repost"' : '' ?>>
+    <li data-id="<?= $escapeAttr($message['id']) ?>"<?= $classes ? ' class="' . $escapeAttr(implode(' ', $classes)) . '"' : '' ?>>
         <?php if ($isRepost): ?>
         <h4><?= $hyperlink->raw('<span>@</span>' . $escape($message['author']), $message['author_url'], ['rel' => 'nofollow noopener', 'target' => '_blank']) ?></h4>
         <?php else: ?>
-        <h4><?= $hyperlink->raw('<span>@</span>' . $escape($account['fullname']), $account['url'], ['rel' => 'nofollow noopener', 'target' => '_blank']) ?></h4>
+        <h4><?= $hyperlink->raw('<span>@</span>' . $escape($messageAccount['fullname']), $messageAccount['url'], ['rel' => 'nofollow noopener', 'target' => '_blank']) ?></h4>
         <?php endif; ?>
         <div class="message"><?= $message['content'] ?></div>
         <?php if (!empty($message['timestamp'])): ?>

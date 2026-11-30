@@ -2,11 +2,12 @@
 /**
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var \Omeka\Api\Representation\SitePageBlockRepresentation $block
- * @var array $account
- * @var array $messages
+ * @var array $accounts Each account has the keys of the feed and "network".
+ * @var array $account The first account.
+ * @var array $messages Each message has the keys "network" and "account" too.
  */
 ?>
 
-<div class="block block-bluesky">
+<div class="block block-social">
     <?= $this->partial('common/social-messages', ['account' => $account, 'messages' => $messages]) ?>
 </div>
