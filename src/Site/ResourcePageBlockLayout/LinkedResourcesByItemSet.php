@@ -110,7 +110,7 @@ class LinkedResourcesByItemSet implements ResourcePageBlockLayoutInterface
                     ? $qb
                             ->andWhere($expr->or(
                                 $expr->eq('resource.is_public', 1),
-                                $expr->eq('resource.owner_id', $adapter->createNamedParameter($qb, $user->getId()))
+                                $expr->eq('resource.owner_id', $qb->createNamedParameter($user->getId(), \Doctrine\DBAL\ParameterType::INTEGER))
                             ))
                     : $qb
                             ->andWhere($expr->eq('resource.is_public', 1));
