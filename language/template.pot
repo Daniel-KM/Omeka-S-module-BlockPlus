@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:00+0000\n"
+"POT-Creation-Date: 2026-12-14 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "This module requires module %1$s version %2$s or greater."
 msgstr ""
 
-#: data/scripts/upgrade.php:37 Module.php:56
+#: data/scripts/upgrade.php:37 Module.php:63
 #, php-format
 msgid "The module %1$s should be upgraded to version %2$s or later."
 msgstr ""
@@ -31,15 +31,15 @@ msgstr ""
 msgid "Missing requirement. Unable to upgrade."
 msgstr ""
 
-#: Module.php:482
+#: Module.php:489
 msgid "Create page model"
 msgstr ""
 
-#: Module.php:489
+#: Module.php:496
 msgid "Save as page model or blocks groups"
 msgstr ""
 
-#: Module.php:492
+#: Module.php:499
 msgid ""
 "If a label is set, the model will be stored when the current page will be "
 "saved."
@@ -829,106 +829,112 @@ msgid ""
 "{themes}."
 msgstr ""
 
-#: Module.php:221
+#: data/scripts/upgrade.php:2899
+msgid ""
+"The subtitles of the videos (WebVTT and SubRip files of the same item) are "
+"displayed as tracks of the player."
+msgstr ""
+
+#: Module.php:228
 msgid "The page model \"{page_model}\" does not exist."
 msgstr ""
 
-#: Module.php:439
+#: Module.php:446
 msgid "Blocks only"
 msgstr ""
 
-#: Module.php:440
+#: Module.php:447
 msgid "Full page"
 msgstr ""
 
-#: Module.php:456
+#: Module.php:463
 msgid "Main settings"
 msgstr ""
 
-#: Module.php:460
+#: Module.php:467
 msgid "Site settings"
 msgstr ""
 
-#: Module.php:465
+#: Module.php:472
 msgid "Theme settings"
 msgstr ""
 
-#: Module.php:466
+#: Module.php:473
 msgid "Theme settings (unsupported)"
 msgstr ""
 
-#: Module.php:557
+#: Module.php:564
 msgid "\"{name}\" is already used as page model and was renamed \"{name_2}\"."
 msgstr ""
 
-#: Module.php:628
+#: Module.php:635
 msgid "The page models can’t contain a value with a double quote (\")"
 msgstr ""
 
-#: Module.php:640
+#: Module.php:647
 msgid ""
 "The blocks group cannot be stored in the theme settings: the theme does not "
 "support it. See {link}readme{link_end}."
 msgstr ""
 
-#: Module.php:673
+#: Module.php:680
 msgid "The page model \"{label}\" ({name}) was saved in theme settings."
 msgstr ""
 
-#: Module.php:674
+#: Module.php:681
 msgid "The blocks group \"{label}\" ({name}) was saved in theme settings."
 msgstr ""
 
-#: Module.php:678
+#: Module.php:685
 msgid "The page model \"{label}\" ({name}) was saved in site settings."
 msgstr ""
 
-#: Module.php:679
+#: Module.php:686
 msgid "The blocks group \"{label}\" ({name}) was saved in site settings."
 msgstr ""
 
-#: Module.php:683
+#: Module.php:690
 msgid "The page model \"{label}\" ({name}) was saved in main settings."
 msgstr ""
 
-#: Module.php:684
+#: Module.php:691
 msgid "The blocks group \"{label}\" ({name}) was saved in main settings."
 msgstr ""
 
-#: Module.php:712
+#: Module.php:719
 msgid "Page models and blocks groups"
 msgstr ""
 
-#: Module.php:738 Module.php:746 config/module.config.php:252
+#: Module.php:745 Module.php:753 config/module.config.php:258
 msgid "Page metadata"
 msgstr ""
 
-#: Module.php:760 src/Form/PageMetadataFieldset.php:18
+#: Module.php:767 src/Form/PageMetadataFieldset.php:18
 msgid "Credits"
 msgstr ""
 
-#: Module.php:771 src/Form/PageMetadataFieldset.php:50
+#: Module.php:778 src/Form/PageMetadataFieldset.php:50
 msgid "Tags"
 msgstr ""
 
-#: Module.php:772 src/Form/PageMetadataFieldset.php:51
+#: Module.php:779 src/Form/PageMetadataFieldset.php:51
 msgid "Comma-separated list of keywords"
 msgstr ""
 
-#: Module.php:786 src/Form/PageMetadataFieldset.php:40
+#: Module.php:793 src/Form/PageMetadataFieldset.php:40
 msgid "Featured"
 msgstr ""
 
-#: Module.php:797
+#: Module.php:804
 msgid "Is new"
 msgstr ""
 
-#: Module.php:821 src/Form/D3GraphFieldset.php:17
+#: Module.php:828 src/Form/D3GraphFieldset.php:17
 #: src/Form/PageMetadataFieldset.php:62 src/Form/BlockFieldset.php:18
 msgid "Params"
 msgstr ""
 
-#: Module.php:822
+#: Module.php:829
 msgid ""
 "The params can be fetched as raw text, key/value pairs, or json depending on "
 "theme."
@@ -1442,7 +1448,7 @@ msgstr ""
 msgid "Citation"
 msgstr ""
 
-#: src/Site/ResourcePageBlockLayout/SeeAlso.php:19 config/module.config.php:283
+#: src/Site/ResourcePageBlockLayout/SeeAlso.php:19 config/module.config.php:289
 msgid "See also"
 msgstr ""
 
@@ -1483,7 +1489,7 @@ msgid "Collapsible (start)"
 msgstr ""
 
 #: src/Site/ResourcePageBlockLayout/SimilarContent.php:22
-#: config/module.config.php:289
+#: config/module.config.php:295
 msgid "Similar content"
 msgstr ""
 
@@ -1719,190 +1725,190 @@ msgstr ""
 msgid "A group of blocks with a heading, a media and a field for html."
 msgstr ""
 
-#: config/module.config.php:148
+#: config/module.config.php:154
 msgid "Block Plus: Home page"
 msgstr ""
 
-#: config/module.config.php:149
+#: config/module.config.php:155
 msgid "Block Plus: Exhibit"
 msgstr ""
 
-#: config/module.config.php:150
+#: config/module.config.php:156
 msgid "Block Plus: Exhibit page"
 msgstr ""
 
-#: config/module.config.php:151
+#: config/module.config.php:157
 msgid "Block Plus: Simple page"
 msgstr ""
 
-#: config/module.config.php:155
+#: config/module.config.php:161
 msgid "Block Plus: Asset with class and url"
 msgstr ""
 
-#: config/module.config.php:156
+#: config/module.config.php:162
 msgid "Block Plus: Bootstrap Hero"
 msgstr ""
 
-#: config/module.config.php:157
+#: config/module.config.php:163
 msgid "Block Plus: Left Right"
 msgstr ""
 
-#: config/module.config.php:158
+#: config/module.config.php:164
 msgid "Block Plus: Partners"
 msgstr ""
 
-#: config/module.config.php:159 config/module.config.php:185
-#: config/module.config.php:194 config/module.config.php:200
-#: config/module.config.php:217
+#: config/module.config.php:165 config/module.config.php:191
+#: config/module.config.php:200 config/module.config.php:206
+#: config/module.config.php:223
 msgid "Block Plus: Skip"
 msgstr ""
 
-#: config/module.config.php:160
+#: config/module.config.php:166
 msgid "Block Plus: Asset (deprecated)"
 msgstr ""
 
-#: config/module.config.php:163
+#: config/module.config.php:169
 msgid "Block Plus: Arborescence"
 msgstr ""
 
-#: config/module.config.php:164 config/module.config.php:192
+#: config/module.config.php:170 config/module.config.php:198
 msgid "Block Plus: Glossary"
 msgstr ""
 
-#: config/module.config.php:165
+#: config/module.config.php:171
 msgid "Block Plus: Html"
 msgstr ""
 
-#: config/module.config.php:168
+#: config/module.config.php:174
 msgid "Block Plus: Card (template config)"
 msgstr ""
 
-#: config/module.config.php:169
+#: config/module.config.php:175
 msgid "Block Plus: Carousel"
 msgstr ""
 
-#: config/module.config.php:170
+#: config/module.config.php:176
 msgid "Block Plus: Filter by year"
 msgstr ""
 
-#: config/module.config.php:171
+#: config/module.config.php:177
 msgid "Block Plus: Gallery (square)"
 msgstr ""
 
-#: config/module.config.php:172
+#: config/module.config.php:178
 msgid "Block Plus: Gallery (medium)"
 msgstr ""
 
-#: config/module.config.php:173
+#: config/module.config.php:179
 msgid "Block Plus: Gallery (medium, link to item)"
 msgstr ""
 
-#: config/module.config.php:174
+#: config/module.config.php:180
 msgid "Block Plus: Subjects"
 msgstr ""
 
-#: config/module.config.php:175
+#: config/module.config.php:181
 msgid "Block Plus: Timeline list"
 msgstr ""
 
-#: config/module.config.php:176 config/module.config.php:220
+#: config/module.config.php:182 config/module.config.php:226
 msgid "Block Plus: Browse preview (deprecated)"
 msgstr ""
 
-#: config/module.config.php:179 config/module.config.php:223
+#: config/module.config.php:185 config/module.config.php:229
 msgid "Block Plus: Include html from group"
 msgstr ""
 
-#: config/module.config.php:182
+#: config/module.config.php:188
 msgid "Block Plus: Heading link"
 msgstr ""
 
-#: config/module.config.php:183
+#: config/module.config.php:189
 msgid "Block Plus: Details/summary (start)"
 msgstr ""
 
-#: config/module.config.php:184
+#: config/module.config.php:190
 msgid "Block Plus: Details/summary (end)"
 msgstr ""
 
-#: config/module.config.php:188
+#: config/module.config.php:194
 msgid "Block Plus: Accordion (h3)"
 msgstr ""
 
-#: config/module.config.php:189
+#: config/module.config.php:195
 msgid "Block Plus: Anchor for headings"
 msgstr ""
 
-#: config/module.config.php:190
+#: config/module.config.php:196
 msgid "Block Plus: Class to id"
 msgstr ""
 
-#: config/module.config.php:191
+#: config/module.config.php:197
 msgid "Block Plus: Dialog (class for name)"
 msgstr ""
 
-#: config/module.config.php:193
+#: config/module.config.php:199
 msgid "Block Plus: Page header"
 msgstr ""
 
-#: config/module.config.php:197
+#: config/module.config.php:203
 msgid "Block Plus: Item with metadata (deprecated)"
 msgstr ""
 
-#: config/module.config.php:203
+#: config/module.config.php:209
 msgid "Block Plus: List of pages (deprecated)"
 msgstr ""
 
-#: config/module.config.php:206
+#: config/module.config.php:212
 msgid "Block Plus: List of sites (deprecated)"
 msgstr ""
 
-#: config/module.config.php:210
+#: config/module.config.php:216
 msgid "Block Plus: Item showcase (deprecated)"
 msgstr ""
 
-#: config/module.config.php:211
+#: config/module.config.php:217
 msgid "Block Plus: Resource text (deprecated)"
 msgstr ""
 
-#: config/module.config.php:214
+#: config/module.config.php:220
 msgid "Block Plus: Page date time"
 msgstr ""
 
-#: config/module.config.php:226
+#: config/module.config.php:232
 msgid "Block Plus: Table of contents (deprecated)"
 msgstr ""
 
-#: config/module.config.php:243
+#: config/module.config.php:249
 msgid "Collapse the list of groups of blocks"
 msgstr ""
 
-#: config/module.config.php:244
+#: config/module.config.php:250
 msgid "Confirm download"
 msgstr ""
 
-#: config/module.config.php:247
+#: config/module.config.php:253
 msgid "Expand to display the list of groups of blocks"
 msgstr ""
 
-#: config/module.config.php:248
+#: config/module.config.php:254
 msgid "Insert Footnotes"
 msgstr ""
 
-#: config/module.config.php:253
+#: config/module.config.php:259
 msgid ""
 "Please wait for previous group of blocks to be prepared before adding a new "
 "one."
 msgstr ""
 
-#: config/module.config.php:255
+#: config/module.config.php:261
 msgid "This group does not contain any block."
 msgstr ""
 
-#: config/module.config.php:256
+#: config/module.config.php:262
 msgid "Url (deprecated)"
 msgstr ""
 
-#: config/module.config.php:336
+#: config/module.config.php:342
 msgid "Know more"
 msgstr ""

@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:00+0000\n"
-"PO-Revision-Date: 2026-11-30 00:00+0000\n"
+"POT-Creation-Date: 2026-12-14 00:00+0000\n"
+"PO-Revision-Date: 2026-12-14 00:00+0000\n"
 "Last-Translator: Daniel Berthereau <Daniel.fr@Berthereau.net>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -20,7 +20,7 @@ msgstr ""
 msgid "This module requires module %1$s version %2$s or greater."
 msgstr "Ce module requiert le module %1$s version %2$s ou supérieur."
 
-#: data/scripts/upgrade.php:37 Module.php:56
+#: data/scripts/upgrade.php:37 Module.php:63
 #, php-format
 msgid "The module %1$s should be upgraded to version %2$s or later."
 msgstr "Le module %1$s doit être mis à niveau à la version %2$s ou ultérieure."
@@ -29,15 +29,15 @@ msgstr "Le module %1$s doit être mis à niveau à la version %2$s ou ultérieur
 msgid "Missing requirement. Unable to upgrade."
 msgstr "Pré-requis absent. Impossible de mettre à jour."
 
-#: Module.php:482
+#: Module.php:489
 msgid "Create page model"
 msgstr "Créer un modèle de page"
 
-#: Module.php:489
+#: Module.php:496
 msgid "Save as page model or blocks groups"
 msgstr "Sauvegarde comme modèle de page ou groupe de blocs"
 
-#: Module.php:492
+#: Module.php:499
 msgid ""
 "If a label is set, the model will be stored when the current page will be "
 "saved."
@@ -1056,47 +1056,55 @@ msgstr ""
 "layout/social.phtml » et clés « block_templates.social » dans theme.ini) : "
 "{themes}."
 
-#: Module.php:221
+#: data/scripts/upgrade.php:2899
+msgid ""
+"The subtitles of the videos (WebVTT and SubRip files of the same item) are "
+"displayed as tracks of the player."
+msgstr ""
+"Les sous-titres des vidéos (fichiers WebVTT et SubRip du même contenu) sont "
+"affichés comme pistes du lecteur."
+
+#: Module.php:228
 msgid "The page model \"{page_model}\" does not exist."
 msgstr "Le modèle de page « {page_model} » n’existe pas."
 
-#: Module.php:439
+#: Module.php:446
 msgid "Blocks only"
 msgstr "Blocs seuls"
 
-#: Module.php:440
+#: Module.php:447
 msgid "Full page"
 msgstr "Page complète"
 
-#: Module.php:456
+#: Module.php:463
 msgid "Main settings"
 msgstr "Paramètres généraux"
 
-#: Module.php:460
+#: Module.php:467
 msgid "Site settings"
 msgstr "Paramètres du site"
 
-#: Module.php:465
+#: Module.php:472
 msgid "Theme settings"
 msgstr "Paramètres du site"
 
-#: Module.php:466
+#: Module.php:473
 msgid "Theme settings (unsupported)"
 msgstr "Paramètres du thème (non pris en charge)"
 
-#: Module.php:557
+#: Module.php:564
 msgid "\"{name}\" is already used as page model and was renamed \"{name_2}\"."
 msgstr ""
 "« {name} » est déjà utilisé comme modèle de page et a été renommé "
 "« {name_2} »."
 
-#: Module.php:628
+#: Module.php:635
 msgid "The page models can’t contain a value with a double quote (\")"
 msgstr ""
 "Les modèles de page ne peuvent pas contenir une valeur avec des guillemets "
 "droits (\")."
 
-#: Module.php:640
+#: Module.php:647
 msgid ""
 "The blocks group cannot be stored in the theme settings: the theme does not "
 "support it. See {link}readme{link_end}."
@@ -1104,76 +1112,76 @@ msgstr ""
 "Les groupes de blocs ne peuvent pas être enregistrés dans les paramètres du "
 "thème : le thème ne les gère pas. Voir {link}lisez-moi{link_end}."
 
-#: Module.php:673
+#: Module.php:680
 msgid "The page model \"{label}\" ({name}) was saved in theme settings."
 msgstr ""
 "Le modèle de page « {label} » ({name}) a été enregistré dans les paramètres "
 "du thème."
 
-#: Module.php:674
+#: Module.php:681
 msgid "The blocks group \"{label}\" ({name}) was saved in theme settings."
 msgstr ""
 "Le groupe de blocs « {label} » ({name}) a été enregistré dans les paramètres "
 "du thème."
 
-#: Module.php:678
+#: Module.php:685
 msgid "The page model \"{label}\" ({name}) was saved in site settings."
 msgstr ""
 "Le modèle de page « {label} » ({name}) a été enregistré dans les paramètres "
 "du site."
 
-#: Module.php:679
+#: Module.php:686
 msgid "The blocks group \"{label}\" ({name}) was saved in site settings."
 msgstr ""
 "Le groupe de blocs « {label} » ({name}) a été enregistré dans les paramètres "
 "du site."
 
-#: Module.php:683
+#: Module.php:690
 msgid "The page model \"{label}\" ({name}) was saved in main settings."
 msgstr ""
 "Le modèle de page « {label} » ({name}) a été enregistré dans les paramètres "
 "généraux."
 
-#: Module.php:684
+#: Module.php:691
 msgid "The blocks group \"{label}\" ({name}) was saved in main settings."
 msgstr ""
 "Le groupe de blocs « {label} » ({name}) a été enregistré dans les paramètres "
 "généraux."
 
-#: Module.php:712
+#: Module.php:719
 msgid "Page models and blocks groups"
 msgstr "Modèles de page et groupes de blocs"
 
-#: Module.php:738 Module.php:746 config/module.config.php:252
+#: Module.php:745 Module.php:753 config/module.config.php:258
 msgid "Page metadata"
 msgstr "Métadonnées de la page"
 
-#: Module.php:760 src/Form/PageMetadataFieldset.php:18
+#: Module.php:767 src/Form/PageMetadataFieldset.php:18
 msgid "Credits"
 msgstr "Crédits"
 
-#: Module.php:771 src/Form/PageMetadataFieldset.php:50
+#: Module.php:778 src/Form/PageMetadataFieldset.php:50
 msgid "Tags"
 msgstr "Mots-clés"
 
-#: Module.php:772 src/Form/PageMetadataFieldset.php:51
+#: Module.php:779 src/Form/PageMetadataFieldset.php:51
 msgid "Comma-separated list of keywords"
 msgstr "Liste de mots-clés séparés par des virgules"
 
-#: Module.php:786 src/Form/PageMetadataFieldset.php:40
+#: Module.php:793 src/Form/PageMetadataFieldset.php:40
 msgid "Featured"
 msgstr "En vedette"
 
-#: Module.php:797
+#: Module.php:804
 msgid "Is new"
 msgstr "Est nouveau"
 
-#: Module.php:821 src/Form/D3GraphFieldset.php:17
+#: Module.php:828 src/Form/D3GraphFieldset.php:17
 #: src/Form/PageMetadataFieldset.php:62 src/Form/BlockFieldset.php:18
 msgid "Params"
 msgstr "Paramètres"
 
-#: Module.php:822
+#: Module.php:829
 msgid ""
 "The params can be fetched as raw text, key/value pairs, or json depending on "
 "theme."
@@ -1759,7 +1767,7 @@ msgstr "Html aside (fin)"
 msgid "Citation"
 msgstr "Citation"
 
-#: src/Site/ResourcePageBlockLayout/SeeAlso.php:19 config/module.config.php:283
+#: src/Site/ResourcePageBlockLayout/SeeAlso.php:19 config/module.config.php:289
 msgid "See also"
 msgstr "Voir aussi"
 
@@ -1802,7 +1810,7 @@ msgid "Collapsible (start)"
 msgstr "Repliable (début)"
 
 #: src/Site/ResourcePageBlockLayout/SimilarContent.php:22
-#: config/module.config.php:289
+#: config/module.config.php:295
 msgid "Similar content"
 msgstr "Contenus similaires"
 
@@ -2061,177 +2069,177 @@ msgstr "Ressource avec texte"
 msgid "A group of blocks with a heading, a media and a field for html."
 msgstr "Un groupe de blocs avec un titre, un média et un champ html."
 
-#: config/module.config.php:148
+#: config/module.config.php:154
 msgid "Block Plus: Home page"
 msgstr "Block Plus : Page d’accueil"
 
-#: config/module.config.php:149
+#: config/module.config.php:155
 msgid "Block Plus: Exhibit"
 msgstr "Block Plus : Exposition"
 
-#: config/module.config.php:150
+#: config/module.config.php:156
 msgid "Block Plus: Exhibit page"
 msgstr "Block Plus : Page d’exposition"
 
-#: config/module.config.php:151
+#: config/module.config.php:157
 msgid "Block Plus: Simple page"
 msgstr "Block Plus : Page simple"
 
-#: config/module.config.php:155
+#: config/module.config.php:161
 msgid "Block Plus: Asset with class and url"
 msgstr "Block Plus : Fichier avec classe et url"
 
-#: config/module.config.php:156
+#: config/module.config.php:162
 msgid "Block Plus: Bootstrap Hero"
 msgstr "Block Plus : Bootstrap Hero"
 
-#: config/module.config.php:157
+#: config/module.config.php:163
 msgid "Block Plus: Left Right"
 msgstr "Block Plus : Left Right"
 
-#: config/module.config.php:158
+#: config/module.config.php:164
 msgid "Block Plus: Partners"
 msgstr "Block Plus : Partenaires"
 
-#: config/module.config.php:159 config/module.config.php:185
-#: config/module.config.php:194 config/module.config.php:200
-#: config/module.config.php:217
+#: config/module.config.php:165 config/module.config.php:191
+#: config/module.config.php:200 config/module.config.php:206
+#: config/module.config.php:223
 msgid "Block Plus: Skip"
 msgstr "Block Plus : Ignorer"
 
-#: config/module.config.php:160
+#: config/module.config.php:166
 msgid "Block Plus: Asset (deprecated)"
 msgstr "Block Plus: Fichier (obsolète)"
 
-#: config/module.config.php:163
+#: config/module.config.php:169
 msgid "Block Plus: Arborescence"
 msgstr "Block Plus : Arborescence"
 
-#: config/module.config.php:164 config/module.config.php:192
+#: config/module.config.php:170 config/module.config.php:198
 msgid "Block Plus: Glossary"
 msgstr "Block Plus : Glossaire"
 
-#: config/module.config.php:165
+#: config/module.config.php:171
 msgid "Block Plus: Html"
 msgstr "Block Plus : Html"
 
-#: config/module.config.php:168
+#: config/module.config.php:174
 msgid "Block Plus: Card (template config)"
 msgstr "Block Plus : Carte (config de modèle)"
 
-#: config/module.config.php:169
+#: config/module.config.php:175
 msgid "Block Plus: Carousel"
 msgstr "Block Plus : Carousel"
 
-#: config/module.config.php:170
+#: config/module.config.php:176
 msgid "Block Plus: Filter by year"
 msgstr "Block Plus : Filtre par année"
 
-#: config/module.config.php:171
+#: config/module.config.php:177
 msgid "Block Plus: Gallery (square)"
 msgstr "Block Plus : Galerie (carré)"
 
-#: config/module.config.php:172
+#: config/module.config.php:178
 msgid "Block Plus: Gallery (medium)"
 msgstr "Block Plus : Galerie (moyen)"
 
-#: config/module.config.php:173
+#: config/module.config.php:179
 msgid "Block Plus: Gallery (medium, link to item)"
 msgstr "Block Plus : Galerie (moyen, lien vers le contenu)"
 
-#: config/module.config.php:174
+#: config/module.config.php:180
 msgid "Block Plus: Subjects"
 msgstr "Block Plus : Sujets"
 
-#: config/module.config.php:175
+#: config/module.config.php:181
 msgid "Block Plus: Timeline list"
 msgstr "Block Plus : Liste pour Timeline"
 
-#: config/module.config.php:176 config/module.config.php:220
+#: config/module.config.php:182 config/module.config.php:226
 msgid "Block Plus: Browse preview (deprecated)"
 msgstr "Block Plus : Aperçu des ressources (obsolète)"
 
-#: config/module.config.php:179 config/module.config.php:223
+#: config/module.config.php:185 config/module.config.php:229
 msgid "Block Plus: Include html from group"
 msgstr "Block Plus : Ajout du html du groupe"
 
-#: config/module.config.php:182
+#: config/module.config.php:188
 msgid "Block Plus: Heading link"
 msgstr "Block Plus : Titre avec lien"
 
-#: config/module.config.php:183
+#: config/module.config.php:189
 msgid "Block Plus: Details/summary (start)"
 msgstr "Block Plus : Détails/sommaire (début)"
 
-#: config/module.config.php:184
+#: config/module.config.php:190
 msgid "Block Plus: Details/summary (end)"
 msgstr "Block Plus : Détails/sommaire (fin)"
 
-#: config/module.config.php:188
+#: config/module.config.php:194
 msgid "Block Plus: Accordion (h3)"
 msgstr "Block Plus : Accordéon (h3)"
 
-#: config/module.config.php:189
+#: config/module.config.php:195
 msgid "Block Plus: Anchor for headings"
 msgstr "Block Plus : Ancre pour les en-têtes"
 
-#: config/module.config.php:190
+#: config/module.config.php:196
 msgid "Block Plus: Class to id"
 msgstr "Block Plus : Classe en id"
 
-#: config/module.config.php:191
+#: config/module.config.php:197
 msgid "Block Plus: Dialog (class for name)"
 msgstr "Block Plus : Dialogue (classe pour nom)"
 
-#: config/module.config.php:193
+#: config/module.config.php:199
 msgid "Block Plus: Page header"
 msgstr "Block Plus : En-tête de page"
 
-#: config/module.config.php:197
+#: config/module.config.php:203
 msgid "Block Plus: Item with metadata (deprecated)"
 msgstr "Block Plus : Contenu avec métadonnées (obsolète)"
 
-#: config/module.config.php:203
+#: config/module.config.php:209
 msgid "Block Plus: List of pages (deprecated)"
 msgstr "Block Plus : Liste des pages (obsolète)"
 
-#: config/module.config.php:206
+#: config/module.config.php:212
 msgid "Block Plus: List of sites (deprecated)"
 msgstr "Block Plus : Liste des sites (obsolète)"
 
-#: config/module.config.php:210
+#: config/module.config.php:216
 msgid "Block Plus: Item showcase (deprecated)"
 msgstr "Block Plus: Vitrine de contenu (obsolète)"
 
-#: config/module.config.php:211
+#: config/module.config.php:217
 msgid "Block Plus: Resource text (deprecated)"
 msgstr "Block Plus : Ressource avec texte (obsolète)"
 
-#: config/module.config.php:214
+#: config/module.config.php:220
 msgid "Block Plus: Page date time"
 msgstr "Block Plus : Page date heure"
 
-#: config/module.config.php:226
+#: config/module.config.php:232
 msgid "Block Plus: Table of contents (deprecated)"
 msgstr "Block Plus : Table des matières (obsolète)"
 
-#: config/module.config.php:243
+#: config/module.config.php:249
 msgid "Collapse the list of groups of blocks"
 msgstr "Replier la liste des groupes de blocs"
 
-#: config/module.config.php:244
+#: config/module.config.php:250
 msgid "Confirm download"
 msgstr "Confirmer le téléchargement"
 
-#: config/module.config.php:247
+#: config/module.config.php:253
 msgid "Expand to display the list of groups of blocks"
 msgstr "Déplier pour afficher la liste des groupes de blocs"
 
-#: config/module.config.php:248
+#: config/module.config.php:254
 msgid "Insert Footnotes"
 msgstr "Insérer des pieds de page"
 
-#: config/module.config.php:253
+#: config/module.config.php:259
 msgid ""
 "Please wait for previous group of blocks to be prepared before adding a new "
 "one."
@@ -2239,15 +2247,15 @@ msgstr ""
 "Veuillez attendre la finalisation du groupe de blocs précédent avant d’en "
 "ajouter un autre."
 
-#: config/module.config.php:255
+#: config/module.config.php:261
 msgid "This group does not contain any block."
 msgstr "Ce groupe ne contient aucun bloc."
 
-#: config/module.config.php:256
+#: config/module.config.php:262
 msgid "Url (deprecated)"
 msgstr "Url (obsolète)"
 
-#: config/module.config.php:336
+#: config/module.config.php:342
 msgid "Know more"
 msgstr "En savoir plus"
 
@@ -2797,10 +2805,6 @@ msgstr "En savoir plus"
 #~ msgid "End division"
 #~ msgstr "Fin de la division"
 
-# "Balise" n’est pas utilisé pour conserver "Tag" dans d’autres module
-#~ msgid "Tag"
-#~ msgstr "Tag"
-
 #~ msgid "div"
 #~ msgstr "div"
 
@@ -3065,3 +3069,147 @@ msgstr "En savoir plus"
 
 #~ msgid "Embedded with text"
 #~ msgstr "Embarqué avec texte"
+
+msgid "Curation"
+msgstr "Curation"
+
+msgid "Generic and common properties that are useful in Omeka for the curation of resources. The use of more common or more precise ontologies is recommended when it is possible."
+msgstr "Propriétés génériques et courantes utiles pour la gestion des ressources dans Omeka. Le recours à des ontologies plus courantes ou plus précises est recommandé lorsque c’est possible."
+
+msgid "Access"
+msgstr "Accès"
+
+msgid "Define an access to the resource."
+msgstr "Définit un accès à la ressource."
+
+msgid "Embargo"
+msgstr "Embargo"
+
+msgid "An embargo on the resource, generally its end date or a date interval."
+msgstr "Un embargo sur la ressource, généralement sa date de fin ou un intervalle de dates."
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "The status of the resource, generally for internal purposes."
+msgstr "Le statut de la ressource, généralement à usage interne."
+
+msgid "Mark the resource as a featured one as soon as a value is set, whatever it is."
+msgstr "Marque la ressource comme vedette dès qu’une valeur quelconque est définie."
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "Mark the resource as a new one as soon as a value is set, whatever it is."
+msgstr "Marque la ressource comme nouvelle dès qu’une valeur quelconque est définie."
+
+msgid "Reserved"
+msgstr "Réservé"
+
+msgid "Mark the resource as a restricted one as soon as a value is set, whatever it is."
+msgstr "Place la ressource en accès restreint dès qu’une valeur quelconque est définie."
+
+msgid "Selected"
+msgstr "Sélectionné"
+
+msgid "Mark the resource as a selected one as soon as a value is set, whatever it is."
+msgstr "Marque la ressource comme sélectionnée dès qu’une valeur quelconque est définie."
+
+msgid "A topic that can be used for some purposes."
+msgstr "Un sujet pouvant être utilisé dans certains cas."
+
+msgid "Collection"
+msgstr "Collection"
+
+msgid "A way to group resources."
+msgstr "Un moyen de grouper des ressources."
+
+msgid "Set"
+msgstr "Lot"
+
+msgid "A set to group resources together."
+msgstr "Un lot pour grouper des ressources ensemble."
+
+msgid "Subject"
+msgstr "Sujet"
+
+msgid "A subject to describe the resource."
+msgstr "Un sujet décrivant la ressource."
+
+msgid "Tag"
+msgstr "Mot-clé"
+
+msgid "Tag that can be used to describe the resource or for upgrade from Omeka Classic."
+msgstr "Mot-clé pouvant être utilisé pour décrire la ressource ou pour une mise à niveau depuis Omeka Classic."
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "A domain that can be used for some purposes."
+msgstr "Un domaine pouvant être utilisé dans certains cas."
+
+msgid "Type"
+msgstr "Type"
+
+msgid "A type that can be used for some purposes."
+msgstr "Un type pouvant être utilisé dans certains cas."
+
+msgid "Coordinates"
+msgstr "Coordonnées"
+
+msgid "Numerical coordinates related to the resource, generally the geographic position."
+msgstr "Coordonnées numériques liées à la ressource, généralement la position géographique."
+
+msgid "Start"
+msgstr "Début"
+
+msgid "A start related to the resource."
+msgstr "Un début lié à la ressource."
+
+msgid "End"
+msgstr "Fin"
+
+msgid "An end related to the resource."
+msgstr "Une fin liée à la ressource."
+
+msgid "Location"
+msgstr "Lieu"
+
+msgid "A location related to the resource, for example the place of publication."
+msgstr "Un lieu lié à la ressource, par exemple le lieu d’édition."
+
+msgid "Number"
+msgstr "Nombre"
+
+msgid "A number related to the resource."
+msgstr "Un nombre lié à la ressource."
+
+msgid "Position"
+msgstr "Position"
+
+msgid "A position related to the resource."
+msgstr "Une position liée à la ressource."
+
+msgid "Rank"
+msgstr "Rang"
+
+msgid "A rank related to the resource."
+msgstr "Un rang lié à la ressource."
+
+msgid "Score"
+msgstr "Score"
+
+msgid "A score related to the resource."
+msgstr "Un score lié à la ressource."
+
+msgid "Data"
+msgstr "Données"
+
+msgid "Any data that can be used for any purpose."
+msgstr "Toute donnée pouvant être utilisée pour tout objet."
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Specific or generic information about the resource, generally for internal purposes."
+msgstr "Une information spécifique ou générique sur une ressource, généralement à usage interne."

@@ -1,0 +1,168 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Curation"
+msgstr ""
+
+msgid "Generic and common properties that are useful in Omeka for the curation of resources. The use of more common or more precise ontologies is recommended when it is possible."
+msgstr ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Define an access to the resource."
+msgstr ""
+
+msgid "Embargo"
+msgstr ""
+
+msgid "An embargo on the resource, generally its end date or a date interval."
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "The status of the resource, generally for internal purposes."
+msgstr ""
+
+msgid "Featured"
+msgstr ""
+
+msgid "Mark the resource as a featured one as soon as a value is set, whatever it is."
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Mark the resource as a new one as soon as a value is set, whatever it is."
+msgstr ""
+
+msgid "Reserved"
+msgstr ""
+
+msgid "Mark the resource as a restricted one as soon as a value is set, whatever it is."
+msgstr ""
+
+msgid "Selected"
+msgstr ""
+
+msgid "Mark the resource as a selected one as soon as a value is set, whatever it is."
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "A topic that can be used for some purposes."
+msgstr ""
+
+msgid "Collection"
+msgstr ""
+
+msgid "A way to group resources."
+msgstr ""
+
+msgid "Set"
+msgstr ""
+
+msgid "A set to group resources together."
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "A subject to describe the resource."
+msgstr ""
+
+msgid "Tag"
+msgstr ""
+
+msgid "Tag that can be used to describe the resource or for upgrade from Omeka Classic."
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "A domain that can be used for some purposes."
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "A type that can be used for some purposes."
+msgstr ""
+
+msgid "Coordinates"
+msgstr ""
+
+msgid "Numerical coordinates related to the resource, generally the geographic position."
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "A start related to the resource."
+msgstr ""
+
+msgid "End"
+msgstr ""
+
+msgid "An end related to the resource."
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "A location related to the resource, for example the place of publication."
+msgstr ""
+
+msgid "Number"
+msgstr ""
+
+msgid "A number related to the resource."
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "A position related to the resource."
+msgstr ""
+
+msgid "Rank"
+msgstr ""
+
+msgid "A rank related to the resource."
+msgstr ""
+
+msgid "Score"
+msgstr ""
+
+msgid "A score related to the resource."
+msgstr ""
+
+msgid "Data"
+msgstr ""
+
+msgid "Any data that can be used for any purpose."
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Specific or generic information about the resource, generally for internal purposes."
+msgstr ""
