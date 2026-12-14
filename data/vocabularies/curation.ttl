@@ -21,32 +21,47 @@ curation:access a rdf:Property ;
     rdfs:comment "Définit un accès à la ressource."@fr ;
     vs:term_status "experimental" .
 
+curation:embargo a rdf:Property ;
+    rdfs:label "Embargo"@en ;
+    rdfs:label "Embargo"@fr ;
+    rdfs:comment "An embargo on the resource, generally its end date or a date interval."@en ;
+    rdfs:comment "Un embargo sur la ressource, généralement sa date de fin ou un intervalle de dates."@fr ;
+    vs:term_status "experimental" .
+
+curation:status a rdf:Property ;
+    rdfs:label "Status"@en ;
+    rdfs:label "Statut"@fr ;
+    rdfs:comment "The status of the resource, generally for internal purposes."@en ;
+    rdfs:comment "Le statut de la ressource, généralement à usage interne."@fr ;
+    rdfs:seeAlso bibo:status ;
+    vs:term_status "experimental" .
+
 curation:featured a rdf:Property ;
     rdfs:label "Featured"@en ;
     rdfs:label "En vedette"@fr ;
     rdfs:comment "Mark the resource as a featured one as soon as a value is set, whatever it is."@en ;
-    rdfs:comment "Marque la ressource comme vedette dès qu‘une valeur quelconque est définie."@fr ;
+    rdfs:comment "Marque la ressource comme vedette dès qu’une valeur quelconque est définie."@fr ;
     vs:term_status "experimental" .
 
 curation:new a rdf:Property ;
     rdfs:label "New"@en ;
     rdfs:label "Nouveau"@fr ;
     rdfs:comment "Mark the resource as a new one as soon as a value is set, whatever it is."@en ;
-    rdfs:comment "Marque la ressource comme nouvelle dès qu‘une valeur quelconque est définie."@fr ;
+    rdfs:comment "Marque la ressource comme nouvelle dès qu’une valeur quelconque est définie."@fr ;
     vs:term_status "experimental" .
 
 curation:reserved a rdf:Property ;
     rdfs:label "Reserved"@en ;
     rdfs:label "Réservé"@fr ;
-    rdfs:comment "Define the resource as a restricted access one as soon a value is set, whatever it is."@en ;
-    rdfs:comment "Place la ressource en accès restreint dès qu‘une valeur quelconque est définie."@fr ;
+    rdfs:comment "Mark the resource as a restricted one as soon as a value is set, whatever it is."@en ;
+    rdfs:comment "Place la ressource en accès restreint dès qu’une valeur quelconque est définie."@fr ;
     vs:term_status "experimental" .
 
 curation:selected a rdf:Property ;
     rdfs:label "Selected"@en ;
     rdfs:label "Sélectionné"@fr ;
     rdfs:comment "Mark the resource as a selected one as soon as a value is set, whatever it is."@en ;
-    rdfs:comment "Marque la ressource comme sélectionnée dès qu‘une valeur quelconque est définie."@fr ;
+    rdfs:comment "Marque la ressource comme sélectionnée dès qu’une valeur quelconque est définie."@fr ;
     vs:term_status "experimental" .
 
 curation:category a rdf:Property ;
@@ -82,8 +97,8 @@ curation:subject a rdf:Property ;
 curation:tag a rdf:Property ;
     rdfs:label "Tag"@en ;
     rdfs:label "Mot-clé"@fr ;
-    rdfs:comment "Tag that can be used for some purposes or for upgrade from Omeka Classic."@en ;
-    rdfs:comment "Mot-clé pouvant être utilisé dans certains cas ou pour une mise à niveau depuis Omeka Classic."@fr ;
+    rdfs:comment "Tag that can be used to describe the resource or for upgrade from Omeka Classic."@en ;
+    rdfs:comment "Mot-clé pouvant être utilisé pour décrire la ressource ou pour une mise à niveau depuis Omeka Classic."@fr ;
     rdfs:subPropertyOf dcterms:subject ;
     owl:sameAs oc:tag ;
     vs:term_status "experimental" .
@@ -107,29 +122,22 @@ curation:type a rdf:Property ;
 curation:coordinates a rdf:Property ;
     rdfs:label "Coordinates"@en ;
     rdfs:label "Coordonnées"@fr ;
-    rdfs:comment "Numerical coordinates related to the resource, generaly the geographic position."@en ;
+    rdfs:comment "Numerical coordinates related to the resource, generally the geographic position."@en ;
     rdfs:comment "Coordonnées numériques liées à la ressource, généralement la position géographique."@fr ;
-    vs:term_status "experimental" .
-
-curation:data a rdf:Property ;
-    rdfs:label "Data"@en ;
-    rdfs:label "Données"@fr ;
-    rdfs:comment "Any data that can be used for any purpose."@en ;
-    rdfs:comment "Toute donnée pouvant être utilisée pour tout objet."@fr ;
     vs:term_status "experimental" .
 
 curation:start a rdf:Property ;
     rdfs:label "Start"@en ;
     rdfs:label "Début"@fr ;
-    rdfs:comment "A start related to the resource, for example the start of an embargo."@en ;
-    rdfs:comment "Un début lié à la ressource, par exemple le début d’un embargo."@fr ;
+    rdfs:comment "A start related to the resource."@en ;
+    rdfs:comment "Un début lié à la ressource."@fr ;
     vs:term_status "experimental" .
 
 curation:end a rdf:Property ;
     rdfs:label "End"@en ;
     rdfs:label "Fin"@fr ;
-    rdfs:comment "A end related to the resource, for example the end of an embargo."@en ;
-    rdfs:comment "Une fin liée à la ressource, par exemple la fin d’un embargo."@fr ;
+    rdfs:comment "An end related to the resource."@en ;
+    rdfs:comment "Une fin liée à la ressource."@fr ;
     vs:term_status "experimental" .
 
 curation:location a rdf:Property ;
@@ -139,13 +147,6 @@ curation:location a rdf:Property ;
     rdfs:comment "Un lieu lié à la ressource, par exemple le lieu d’édition."@fr ;
     vs:term_status "experimental" .
 
-curation:note a rdf:Property ;
-    rdfs:label "Note"@en ;
-    rdfs:label "Note"@fr ;
-    rdfs:comment "A specific or generic information on a resource, generally for internal purposes."@en ;
-    rdfs:comment "Une information spécifique ou générique sur une resource, généralement à usage interne."@fr ;
-    vs:term_status "experimental" .
-
 curation:number a rdf:Property ;
     rdfs:label "Number"@en ;
     rdfs:label "Nombre"@fr ;
@@ -153,17 +154,37 @@ curation:number a rdf:Property ;
     rdfs:comment "Un nombre lié à la ressource."@fr ;
     vs:term_status "experimental" .
 
+curation:position a rdf:Property ;
+    rdfs:label "Position"@en ;
+    rdfs:label "Position"@fr ;
+    rdfs:comment "A position related to the resource."@en ;
+    rdfs:comment "Une position liée à la ressource."@fr ;
+    vs:term_status "experimental" .
+
 curation:rank a rdf:Property ;
     rdfs:label "Rank"@en ;
     rdfs:label "Rang"@fr ;
-    rdfs:comment "A rank or a position related to the resource."@en ;
-    rdfs:comment "Un rang ou une position lié à la ressource."@fr ;
+    rdfs:comment "A rank related to the resource."@en ;
+    rdfs:comment "Un rang lié à la ressource."@fr ;
     vs:term_status "experimental" .
 
-curation:status a rdf:Property ;
-    rdfs:label "Status"@en ;
-    rdfs:label "statut"@fr ;
-    rdfs:comment "The status of the resource, generally for internal purposes."@en ;
-    rdfs:comment "Le statut de la ressource, généralement à usage interne."@fr ;
-    rdfs:subPropertyOf bibo:status ;
+curation:score a rdf:Property ;
+    rdfs:label "Score"@en ;
+    rdfs:label "Score"@fr ;
+    rdfs:comment "A score related to the resource."@en ;
+    rdfs:comment "Un score lié à la ressource."@fr ;
+    vs:term_status "experimental" .
+
+curation:data a rdf:Property ;
+    rdfs:label "Data"@en ;
+    rdfs:label "Données"@fr ;
+    rdfs:comment "Any data that can be used for any purpose."@en ;
+    rdfs:comment "Toute donnée pouvant être utilisée pour tout objet."@fr ;
+    vs:term_status "experimental" .
+
+curation:note a rdf:Property ;
+    rdfs:label "Note"@en ;
+    rdfs:label "Note"@fr ;
+    rdfs:comment "Specific or generic information about the resource, generally for internal purposes."@en ;
+    rdfs:comment "Une information spécifique ou générique sur une ressource, généralement à usage interne."@fr ;
     vs:term_status "experimental" .
