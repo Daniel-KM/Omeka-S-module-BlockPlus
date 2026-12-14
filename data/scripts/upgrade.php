@@ -169,7 +169,7 @@ if (version_compare($oldVersion, '3.3.11.8', '<')) {
 }
 
 if (version_compare($oldVersion, '3.3.13.0', '<')) {
-    require __DIR__ . '/upgrade_vocabulary.php';
+    $this->getManageModuleAndResources()->updateVocabularies(__NAMESPACE__);
 }
 
 if (version_compare($oldVersion, '3.3.13.1', '<')) {
@@ -251,15 +251,15 @@ if (version_compare($oldVersion, '3.3.14.0', '<')) {
 }
 
 if (version_compare($oldVersion, '3.3.14.1', '<')) {
-    require __DIR__ . '/upgrade_vocabulary.php';
+    $this->getManageModuleAndResources()->updateVocabularies(__NAMESPACE__);
 }
 
 if (version_compare($oldVersion, '3.3.14.2', '<')) {
-    require __DIR__ . '/upgrade_vocabulary.php';
+    $this->getManageModuleAndResources()->updateVocabularies(__NAMESPACE__);
 }
 
 if (version_compare($oldVersion, '3.3.15.1', '<')) {
-    require __DIR__ . '/upgrade_vocabulary.php';
+    $this->getManageModuleAndResources()->updateVocabularies(__NAMESPACE__);
 }
 
 if (version_compare($oldVersion, '3.3.15.2', '<')) {
@@ -2899,4 +2899,13 @@ if (version_compare((string) $oldVersion, '3.4.49', '<')) {
         'The subtitles of the videos (WebVTT and SubRip files of the same item) are displayed as tracks of the player.' // @translate
     );
     $messenger->addSuccess($message);
+
+    // The vocabulary Curation has a new property and new comments.
+    $updated = $this->getManageModuleAndResources()->updateVocabularies(__NAMESPACE__);
+    if ($updated) {
+        $messenger->addSuccess(new PsrMessage(
+            'The vocabularies "{prefixes}" were updated.', // @translate
+            ['prefixes' => implode('", "', $updated)]
+        ));
+    }
 }
