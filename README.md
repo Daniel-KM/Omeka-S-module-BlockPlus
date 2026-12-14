@@ -765,6 +765,18 @@ The following options can be configured in site settings:
 - All sites: When checked, similar resources are searched across all sites, not
   just the current one.
 
+### Subtitles of videos
+
+The subtitles of a video are the WebVTT and SubRip files (media types
+"text/vtt" and "application/x-subrip") of the same item: they are appended as
+tracks of the html5 `<video>` element. The SubRip files, not supported by the
+browsers, are converted into WebVTT inside the page (local store only, up to 1
+MB). The language is the value of "dcterms:language" of the subtitle media, else
+the suffix of the filename, like "video_fr.vtt". The track of the language of
+the interface is displayed by default. The files remain in the list of medias.
+
+The module [Derivative Media] overrides the video player with the same feature.
+
 ### Theme view helpers
 
 #### Block Metadata
@@ -1382,3 +1394,4 @@ Copyright
 [image Gallery]: https://github.com/codrops/ThumbnailGridExpandingPreview
 [GitLab]: https://gitlab.com/Daniel-KM
 [Daniel-KM]: https://gitlab.com/Daniel-KM "Daniel Berthereau"
+[Derivative Media]: https://gitlab.com/Daniel-KM/Omeka-S-module-DerivativeMedia
